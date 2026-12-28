@@ -5,7 +5,7 @@ module.exports = function (h) {
   var L = h.L, scaffold = h.scaffold, word = h.word, errorP = h.errorP, recap = h.recap, choiceWhat = h.choiceWhat;
 
   return {
-    meta: { label: '四年級下學期', track: '課綱進度', focus: '分數小數運算、四則、面積、平均、平方公尺平方公分換算、24小時制與跨日時間', units: 7 },
+    meta: { label: '四年級下學期', track: '課綱進度', focus: '分數小數運算、四則、面積、平均、平方公尺平方公分換算、垂直平行與長條折線圖、24小時制與跨日時間', units: 8 },
     lessons: [
       L('m42-frac1', '異分母分數加減入門', '先通分', 'frac', ['scaffold', 'error'], [
         scaffold({
@@ -657,19 +657,20 @@ module.exports = function (h) {
       ]),
 
       require('./lesson-time-24h')(h),
+      require('./lesson-parallel-classify-charts')(h),
 
-      L('m42-review1', '小小複習', '分數小數・面積・平均・時間', 'review', ['recap'], [
+      L('m42-review1', '小小複習', '分數小數・圖形・圖表・時間', 'review', ['recap'], [
         recap({
           id: 'r1', title: '四年級下・小小複習',
           questions: [
             { q: '1/2 + 1/4 = ?', a: '3/4', answers: ['3/4', '¾'], tip: '通分' },
             { q: '三角形底 6 高 4 面積？', a: '12', answers: ['12'], tip: '÷2' },
             { q: '10、20、30 平均？', a: '20', answers: ['20'], tip: '總和÷3' },
-            { q: '3.5 + 1.25 = ?', a: '4.75', answers: ['4.75'], tip: '對齊小數點' },
-            { q: '平行四邊形底 9 高 5 面積？', a: '45', answers: ['45'], tip: '底×高' },
-            { q: '5/6 − 1/3 = ?', a: '1/2', answers: ['1/2', '½'], tip: '通分' },
+            { q: '兩線相交成直角叫？', a: '垂直', answers: ['垂直'], tip: '線' },
+            { q: '一組對邊平行的四邊形？', a: '梯形', answers: ['梯形'], tip: '分類' },
             { q: '下午 2 點的 24 小時制？', a: '14:00', answers: ['14:00', '14', '14點'], tip: '+12' },
             { q: '1 平方公尺 = 幾平方公分？', a: '10000', answers: ['10000', '10,000', '10000平方公分'], tip: '100×100' },
+            { q: '三邊相等的三角形叫？', a: '正三角形', answers: ['正三角形', '等邊三角形'], tip: '分類' },
             { q: '上午 9:00 到下午 1:00 經過幾小時？', a: '4', answers: ['4', '4小時', '4時'], tip: '跨午' },
             { q: '23:00 再過 2 小時是？', a: '01:00', answers: ['01:00', '1:00', '1點', '凌晨1點'], tip: '跨日' }
           ]

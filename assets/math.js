@@ -36,6 +36,15 @@
       };
       return p && p.pitfall && map[p.pitfall] ? '<p class="why-box">' + escapeHtml(map[p.pitfall]) + '</p>' : '';
     }
+    /** Trusted static lesson markup only (authored in math banks). */
+    function figureBlock(p) {
+      if (!p) return '';
+      var raw = p.figureSvg || p.figureHtml || '';
+      if (!raw) return '';
+      raw = String(raw);
+      if (/<script|on\w+\s*=|javascript:/i.test(raw)) return '';
+      return '<div class="math-figure">' + raw + '</div>';
+    }
 
     // ---- 一步一步算（提示階梯）----
     function runScaffold(lesson, pool) {
@@ -61,6 +70,7 @@
             '<p class="q-sub">第 ' + (i + 1) + ' / ' + list.length + ' 題</p>' +
             (p.companionAsk ? coachAsk(p.companionAsk) : '') +
             '<p class="q-prompt">' + escapeHtml(p.prompt || p.expression || '') + '</p>' +
+            figureBlock(p) +
             (visuals ? '<div class="math-visual">' + visuals + '</div>' : '') +
             (p.expression ? '<div class="math-expression">' + escapeHtml(p.expression) + '</div>' : '') +
             '<div id="hint-slot"></div>' +
@@ -217,6 +227,7 @@
               '<p class="q-sub">第 ' + (i + 1) + ' / ' + list.length + ' 題</p>' +
               '<div class="phase-pills">' + pills + '</div>' +
               '<div class="story-box">' + escapeHtml(p.story) + '</div>' +
+              figureBlock(p) +
               body +
               '<p class="feedback" id="fb" aria-live="polite"></p>' +
             '</div>';
@@ -301,6 +312,7 @@
           '<div class="q-card">' +
             '<p class="q-sub">第 ' + (i + 1) + ' / ' + list.length + ' 題 · 找過程哪裡錯</p>' +
             coachAsk('正確答案應該是 ' + (p.correctAnswer || '？') + '。哪一步想錯了？') +
+            figureBlock(p) +
             '<div class="math-expression">' + escapeHtml(p.expression || '') + '</div>' +
             '<p class="q-prompt" style="font-size:1.05rem">' + escapeHtml(p.title || '哪一行錯了？') + '</p>' +
             '<div class="math-steps">' + (p.lines || []).map(function (line, idx) {

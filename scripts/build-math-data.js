@@ -332,7 +332,7 @@ ROUTES['2-2'] = require('./math-banks/route-2-2')(BANK_HELPERS);
 
 // ---- 3-1 ----
 ROUTES['3-1'] = {
-  meta: { label: '三年級上學期', track: '課綱進度', focus: '多位數乘除、分數初步、周長、毫米公分換算、公升毫升', units: 7 },
+  meta: { label: '三年級上學期', track: '課綱進度', focus: '多位數乘除、分數初步、周長、角圓與表格、毫米公分換算、公升毫升', units: 8 },
   lessons: [
     L('m31-calc1', '兩位數×一位數', '直式乘法', 'calc', ['scaffold', 'error'], [
       scaffold({
@@ -509,15 +509,18 @@ ROUTES['3-1'] = {
       })
     ]),
     require('./math-banks/lesson-capacity-l-ml')(BANK_HELPERS),
-    L('m31-review1', '小小複習', '乘除・分數・周長・容量', 'review', ['recap'], [
+    require('./math-banks/lesson-angles-circle-tables')(BANK_HELPERS),
+    L('m31-review1', '小小複習', '乘除・分數・周長・角圓・容量', 'review', ['recap'], [
       recap({
         id: 'r1', title: '三年級上・小小複習',
         questions: [
           { q: '14 × 5 = ?', a: '70', answers: ['70'], tip: '直式' },
           { q: '把蛋糕分 5 等份，一份是？', a: '1/5', answers: ['1/5', '⅕', '五分之一'], tip: '單位分數' },
           { q: '長 5、寬 2 的長方形周長？', a: '14', answers: ['14'], tip: '(5+2)×2' },
-          { q: '2 公分 = 幾毫米？', a: '20', answers: ['20', '20毫米'], tip: '×10' },
+          { q: '半徑 5，直徑？', a: '10', answers: ['10', '10公分'], tip: '×2' },
+          { q: '比直角小的角叫？', a: '銳角', answers: ['銳角'], tip: '角' },
           { q: '1 公升 = 幾毫升？', a: '1000', answers: ['1000', '1,000', '1000毫升'], tip: '×1000' },
+          { q: '2 公分 = 幾毫米？', a: '20', answers: ['20', '20毫米'], tip: '×10' },
           { q: '4080 毫升 = 幾公升幾毫升？', a: '4公升80毫升', answers: ['4公升80毫升', '4公升80'], tip: '÷1000 餘 80' }
         ]
       })
@@ -888,7 +891,7 @@ ROUTES['5-1'] = {
 
 // ---- 5-2 ----
 ROUTES['5-2'] = {
-  meta: { label: '五年級下學期', track: '課綱進度', focus: '比與比值、百分率、分數÷整數與小數商、速率、圓面積、大面積單位換算、公噸公斤', units: 8 },
+  meta: { label: '五年級下學期', track: '課綱進度', focus: '比與比值、百分率、分數÷整數與小數商、速率、圓面積、三角形對稱柱錐、大面積單位換算、公噸公斤', units: 9 },
   lessons: [
     L('m52-apply1', '比與比值', '兩個量的關係', 'apply', ['scaffold', 'word'], [
       scaffold({
@@ -1087,18 +1090,19 @@ ROUTES['5-2'] = {
     ]),
     require('./math-banks/lesson-weight-tonne-kg')(BANK_HELPERS),
     require('./math-banks/lesson-frac-div-decimal-quot')(BANK_HELPERS),
-    L('m52-review1', '小小複習', '比・百分率・分數除・公噸', 'review', ['recap'], [
+    require('./math-banks/lesson-triangle-symmetry-solids')(BANK_HELPERS),
+    L('m52-review1', '小小複習', '比・分數除・三角形・公噸', 'review', ['recap'], [
       recap({
         id: 'r1', title: '五年級下・小小複習',
         questions: [
           { q: '8:12 化簡？', a: '2:3', answers: ['2:3', '2：3'], tip: '÷4' },
           { q: '0.5 = ?%', a: '50', answers: ['50', '50%'], tip: '×100' },
-          { q: '距離60、時間3，速率？', a: '20', answers: ['20'], tip: '÷' },
+          { q: '三角形內角 50°、60°，第三角？', a: '70', answers: ['70', '70度', '70°'], tip: '180' },
           { q: '2/3 ÷ 4 = ?（寫 a/b）', a: '1/6', answers: ['1/6', '⅙', '1／6'], tip: '×1/4' },
           { q: '3 ÷ 4 = ?（小數）', a: '0.75', answers: ['0.75', '.75'], tip: '小數商' },
-          { q: '7 ÷ 5 = ?（小數）', a: '1.4', answers: ['1.4'], tip: '小數商' },
+          { q: '三角柱有幾個面？', a: '5', answers: ['5', '5個'], tip: '柱體' },
           { q: '1 公噸 = 幾公斤？', a: '1000', answers: ['1000', '1,000', '1000公斤'], tip: '×1000' },
-          { q: '5 ÷ 8 = ?（小數）', a: '0.625', answers: ['0.625'], tip: '小數商' }
+          { q: '1/4 圓的圓心角？', a: '90', answers: ['90', '90度', '90°'], tip: '扇形' }
         ]
       })
     ], { review: true })
@@ -1107,9 +1111,10 @@ ROUTES['5-2'] = {
 
 // ---- 6-1 ----
 ROUTES['6-1'] = {
-  meta: { label: '六年級上學期', track: '課綱進度', focus: '質數與質因數分解、比例、百分率應用、體積表面積、統計', units: 6 },
+  meta: { label: '六年級上學期', track: '課綱進度', focus: '質數與質因數分解、比例、百分率應用、體積表面積、統計、放大縮小扇形圓形圖', units: 7 },
   lessons: [
     require('./math-banks/lesson-primes-factorization')(BANK_HELPERS),
+    require('./math-banks/lesson-scale-sector-pie')(BANK_HELPERS),
     L('m61-apply1', '比例', '對應相同倍率', 'apply', ['scaffold', 'word', 'error'], [
       scaffold({
         id: 's1', prompt: '2:3 = 4:?', expression: '比例', answer: '6', answers: ['6'],
@@ -1192,7 +1197,7 @@ ROUTES['6-1'] = {
         explain: '45÷3=15。'
       })
     ]),
-    L('m61-review1', '小小複習', '質數・比例・折扣・表面積', 'review', ['recap'], [
+    L('m61-review1', '小小複習', '質數・比例・扇形・圓形圖', 'review', ['recap'], [
       recap({
         id: 'r1', title: '六年級上・小小複習',
         questions: [
@@ -1200,10 +1205,10 @@ ROUTES['6-1'] = {
           { q: '200 打 9 折？', a: '180', answers: ['180'], tip: '×0.9' },
           { q: '正方體邊長3 表面積？', a: '54', answers: ['54'], tip: '6×9' },
           { q: '最小的質數是？', a: '2', answers: ['2'], tip: '質數' },
-          { q: '1 是質數嗎？(是/否)', a: '否', answers: ['否', '不是', 'no'], tip: '陷阱' },
-          { q: '12 質因數分解？（寫 2×2×3）', a: '2×2×3', answers: ['2×2×3', '2*2*3', '2²×3', '2^2×3'], tip: '短除' },
+          { q: '邊長放大2倍，面積變幾倍？', a: '4', answers: ['4', '4倍'], tip: '平方' },
+          { q: '40人的25%是幾人？', a: '10', answers: ['10', '10人'], tip: '圓形圖' },
           { q: '8 和 15 互質嗎？(是/否)', a: '是', answers: ['是', '對', 'yes'], tip: 'GCD=1' },
-          { q: '12 和 18 的最大公因數？', a: '6', answers: ['6'], tip: '短除法' }
+          { q: '放大後對應角會變嗎？(會/不會)', a: '不會', answers: ['不會', '否', '不變'], tip: '相似' }
         ]
       })
     ], { review: true })

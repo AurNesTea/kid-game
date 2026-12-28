@@ -5,7 +5,7 @@ module.exports = function (h) {
   var L = h.L, scaffold = h.scaffold, word = h.word, errorP = h.errorP, recap = h.recap, choiceWhat = h.choiceWhat;
 
   return {
-    meta: { label: '四年級上學期', track: '課綱進度', focus: '大數、多位數乘除、等值分數、小數、角度', units: 5 },
+    meta: { label: '四年級上學期', track: '課綱進度', focus: '大數、多位數乘除、等值分數、小數、角度、長度複合換算', units: 6 },
     lessons: [
       L('m41-count1', '大數與換算', '千、萬', 'count', ['scaffold', 'error'], [
         scaffold({
@@ -381,6 +381,172 @@ module.exports = function (h) {
         })
       ]),
 
+      L('m41-measure1', '長度複合換算', '公里・公尺・公分串起來', 'measure', ['scaffold', 'word', 'error'], [
+        scaffold({
+          id: 's1', prompt: '1 公里 = 幾公尺？', expression: '換算',
+          answer: '1000', answers: ['1000', '1,000', '1000公尺'],
+          hints: ['1 公里＝1000 公尺。', '×1000。', '答案 1000。', '答案是 1000。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's2', prompt: '1 公尺 = 幾公分？', expression: '換算',
+          answer: '100', answers: ['100', '100公分'],
+          hints: ['1 公尺＝100 公分。', '×100。', '答案 100。', '答案是 100。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's3', prompt: '3 公里 250 公尺 = 幾公尺？', expression: '複合→公尺',
+          answer: '3250', answers: ['3250', '3,250', '3250公尺'],
+          hints: ['3×1000=3000。', '再加 250。', '3000+250=3250。', '答案是 3250。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's4', prompt: '2 公尺 40 公分 = 幾公分？', expression: '複合→公分',
+          answer: '240', answers: ['240', '240公分'],
+          hints: ['2×100=200。', '200+40=240。', '答案 240。', '答案是 240。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's5', prompt: '4750 公尺 = 幾公里幾公尺？', expression: '公尺→複合',
+          answer: '4公里750公尺', answers: ['4公里750公尺', '4公里750'],
+          hints: ['4750÷1000＝4 餘 750。', '4 公里 750 公尺。', '答案是 4 公里 750 公尺。', '答案是 4 公里 750 公尺。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's6', prompt: '1 公里 = 幾公分？', expression: '公里→公分',
+          answer: '100000', answers: ['100000', '100,000', '100000公分'],
+          hints: ['先換成公尺：1 公里＝1000 公尺。', '再×100：1000×100=100000。', '答案 100000 公分。', '答案是 100000。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's7', prompt: '6 公里 80 公尺 = 幾公尺？', expression: '複合→公尺',
+          answer: '6080', answers: ['6080', '6,080', '6080公尺'],
+          hints: ['6×1000=6000。', '再加 80。', '6000+80=6080。', '答案是 6080。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's8', prompt: '905 公分 = 幾公尺幾公分？', expression: '公分→複合',
+          answer: '9公尺5公分', answers: ['9公尺5公分', '9公尺5', '9米5公分'],
+          hints: ['905÷100＝9 餘 5。', '9 公尺 5 公分。', '答案是 9 公尺 5 公分。', '答案是 9 公尺 5 公分。'],
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w1',
+          story: '健走路線標示 2 公里 500 公尺。換成公尺是多少？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('一共幾公尺', ['幾公里', '差幾公尺']),
+          askOp: '怎麼算？',
+          opOptions: choiceWhat('2×1000+500', ['2×100+500', '2500−1000']),
+          answer: '2500', answers: ['2500', '2,500', '2500公尺'],
+          hints: ['2 公里＝2000 公尺。', '2000+500=2500。', '答案 2500。', '答案是 2500。'],
+          explain: '2 公里 500 公尺＝2500 公尺。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w2',
+          story: '布條長 3 公尺 15 公分，又接上 85 公分。現在一共幾公分？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('現在一共幾公分', ['接上幾公分', '原來幾公尺']),
+          askOp: '怎麼算？',
+          opOptions: choiceWhat('3×100+15+85', ['3+15+85', '315−85']),
+          answer: '400', answers: ['400', '400公分'],
+          hints: ['3 公尺＝300 公分。', '300+15+85=400。', '剛好 400 公分＝4 公尺。', '答案是 400。'],
+          explain: '300+15+85=400 公分。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w3',
+          story: '從圖書館走到公園 1800 公尺。這是幾公里幾公尺？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('1800 公尺是幾公里幾公尺', ['要走幾分鐘', '差幾公尺']),
+          askOp: '怎麼換？',
+          opOptions: choiceWhat('1800÷1000＝1餘800', ['1800÷100', '1800×1000']),
+          answer: '1公里800公尺', answers: ['1公里800公尺', '1公里800'],
+          hints: ['÷1000 看商和餘數。', '商 1、餘 800。', '是 1 公里 800 公尺。', '答案是 1 公里 800 公尺。'],
+          explain: '1800 公尺＝1 公里 800 公尺。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w4',
+          story: '鐵路標示下一站還有 4 公里。合幾公尺？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('4 公里等於幾公尺', ['還有幾站', '差幾公里']),
+          askOp: '怎麼換？',
+          opOptions: choiceWhat('4 × 1000', ['4 × 100', '4 × 10']),
+          answer: '4000', answers: ['4000', '4,000', '4000公尺'],
+          hints: ['×1000。', '4×1000=4000。', '答案 4000 公尺。', '答案是 4000。'],
+          explain: '4 公里＝4000 公尺。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w5',
+          story: '桌子長 120 公分，旁邊櫃子長 1 公尺。兩樣合起來幾公分？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('合起來幾公分', ['桌子幾公分', '櫃子幾公尺']),
+          askOp: '怎麼算？',
+          opOptions: choiceWhat('120 + 100', ['120 + 1', '120 × 100']),
+          answer: '220', answers: ['220', '220公分'],
+          hints: ['1 公尺＝100 公分。', '120+100=220。', '答案 220。', '答案是 220。'],
+          explain: '120+100=220 公分。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w6',
+          story: '校慶路跑全程 3 公里 750 公尺。用公尺寫是多少？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('全程幾公尺', ['跑幾圈', '差幾公尺']),
+          askOp: '怎麼算？',
+          opOptions: choiceWhat('3×1000+750', ['3×100+750', '3750÷1000']),
+          answer: '3750', answers: ['3750', '3,750', '3750公尺'],
+          hints: ['3×1000=3000。', '3000+750=3750。', '答案 3750。', '答案是 3750。'],
+          explain: '3 公里 750 公尺＝3750 公尺。',
+          pitfall: 'unit'
+        }),
+        errorP({
+          id: 'e1', title: '換算錯哪？', expression: '1 公里 = ? 公尺',
+          correctAnswer: '1000',
+          lines: [
+            { text: '1 公里＝1000 公尺', ok: true },
+            { text: '有人記成 1 公里＝100 公尺', ok: false, why: '那是公尺換公分的倍率；公里換公尺是 1000。' }
+          ],
+          wrongIndex: 1,
+          why: '1 公里＝1000 公尺。'
+        }),
+        errorP({
+          id: 'e2', title: '複合換算錯哪？', expression: '2 公里 30 公尺 = ? 公尺',
+          correctAnswer: '2030',
+          lines: [
+            { text: '2 公里＝2000 公尺', ok: true },
+            { text: '再加 30 公尺 → 2030', ok: true },
+            { text: '有人把數字黏成 230 公尺', ok: false, why: '公里位要先×1000；是 2000+30=2030，不是 230。' }
+          ],
+          wrongIndex: 2,
+          why: '2 公里 30 公尺＝2030 公尺。'
+        }),
+        errorP({
+          id: 'e3', title: '跨單位錯哪？', expression: '1 公里 = ? 公分',
+          correctAnswer: '100000',
+          lines: [
+            { text: '1 公里＝1000 公尺', ok: true },
+            { text: '1 公尺＝100 公分，所以再×100', ok: true },
+            { text: '有人只乘一次得 1000 或 10000', ok: false, why: '要連續換兩次：1000×100=100000。' }
+          ],
+          wrongIndex: 2,
+          why: '1 公里＝100000 公分。'
+        }),
+        errorP({
+          id: 'e4', title: '哪一步除錯了？', expression: '2500 公尺 = ? 公里 ? 公尺',
+          correctAnswer: '2公里500公尺',
+          lines: [
+            { text: '2500÷1000＝2 餘 500', ok: true },
+            { text: '所以是 2 公里 500 公尺', ok: true },
+            { text: '有人寫成 2 公里 5 公尺', ok: false, why: '餘數是 500 公尺，不是 5。' }
+          ],
+          wrongIndex: 2,
+          why: '2500 公尺＝2 公里 500 公尺。'
+        })
+      ]),
+
       L('m41-review1', '小小複習', '大數・乘除・分數', 'review', ['recap'], [
         recap({
           id: 'r1', title: '四年級上・小小複習',
@@ -392,7 +558,7 @@ module.exports = function (h) {
             { q: '72 ÷ 8 = ?', a: '9', answers: ['9'], tip: '除法' },
             { q: '0.5 = ?（分數最簡）', a: '1/2', answers: ['1/2', '½'], tip: '小數' },
             { q: '剛好 90 度叫？', a: '直角', answers: ['直角'], tip: '角度' },
-            { q: '1/2 = ?/8', a: '4', answers: ['4', '4/8'], tip: '等值' }
+            { q: '2 公里 100 公尺 = 幾公尺？', a: '2100', answers: ['2100', '2,100', '2100公尺'], tip: '×1000 再加' }
           ]
         })
       ], { review: true })

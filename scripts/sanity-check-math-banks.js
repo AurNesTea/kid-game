@@ -24,6 +24,7 @@ var TARGETS = {
       'm22-calc1': { scaffold: 8, visual: 8 },
       'm22-calc2': { scaffold: 8, word: 6, error: 4 },
       'm22-measure1': { scaffold: 8, word: 6 },
+      'm22-measure2': { scaffold: 8, word: 6, error: 4 },
       'm22-apply1': { word: 6, scaffold: 8 },
       'm22-review1': { recap: 1, recapQ: 8 }
     }
@@ -34,6 +35,7 @@ var TARGETS = {
       'm41-calc1': { scaffold: 8, error: 4 },
       'm41-frac1': { scaffold: 8, word: 6 },
       'm41-shape1': { scaffold: 8, word: 6 },
+      'm41-measure1': { scaffold: 8, word: 6, error: 4 },
       'm41-review1': { recap: 1, recapQ: 8 }
     }
   },
@@ -42,6 +44,7 @@ var TARGETS = {
       'm42-frac1': { scaffold: 8, error: 4 },
       'm42-calc1': { scaffold: 8, error: 4, word: 6 },
       'm42-shape1': { scaffold: 8, word: 6 },
+      'm42-shape2': { scaffold: 8, word: 6, error: 4 },
       'm42-apply1': { scaffold: 8, word: 6, error: 4 },
       'm42-review1': { recap: 1, recapQ: 8 }
     }

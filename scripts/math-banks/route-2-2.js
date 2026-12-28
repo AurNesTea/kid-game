@@ -5,7 +5,7 @@ module.exports = function (h) {
   var L = h.L, scaffold = h.scaffold, word = h.word, errorP = h.errorP, visual = h.visual, recap = h.recap, choiceWhat = h.choiceWhat;
 
   return {
-    meta: { label: '二年級下學期', track: '課綱進度', focus: '乘法九九、除法初步、錢幣、時間', units: 5 },
+    meta: { label: '二年級下學期', track: '課綱進度', focus: '乘法九九、除法初步、錢幣、時間、公尺公分換算', units: 6 },
     lessons: [
       L('m22-calc1', '乘法九九（2、5、10）', '相同數相加', 'calc', ['scaffold', 'visual'], [
         visual({
@@ -448,6 +448,174 @@ module.exports = function (h) {
         })
       ]),
 
+      L('m22-measure2', '公尺與公分換算', '1 公尺＝100 公分', 'measure', ['scaffold', 'word', 'error'], [
+        scaffold({
+          id: 's1', prompt: '1 公尺 = 幾公分？', expression: '換算',
+          answer: '100', answers: ['100', '100公分'],
+          hints: ['公尺比公分大。', '1 公尺＝100 公分。', '記住：×100。', '答案是 100。'],
+          pitfall: 'unit',
+          companionAsk: '公尺和公分差很多喔！'
+        }),
+        scaffold({
+          id: 's2', prompt: '3 公尺 = 幾公分？', expression: '3×100',
+          answer: '300', answers: ['300', '300公分'],
+          hints: ['1 公尺＝100 公分。', '3×100=300。', '答案 300 公分。', '答案是 300。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's3', prompt: '200 公分 = 幾公尺？', expression: '200÷100',
+          answer: '2', answers: ['2', '2公尺'],
+          hints: ['公分換成公尺要÷100。', '200÷100=2。', '答案 2 公尺。', '答案是 2。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's4', prompt: '5 公尺 = 幾公分？', expression: '5×100',
+          answer: '500', answers: ['500', '500公分'],
+          hints: ['×100。', '5×100=500。', '答案 500。', '答案是 500。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's5', prompt: '2 公尺 30 公分 = 幾公分？', expression: '複合→公分',
+          answer: '230', answers: ['230', '230公分'],
+          hints: ['先把公尺換成公分。', '2×100=200，再加 30。', '200+30=230。', '答案是 230。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's6', prompt: '350 公分 = 幾公尺幾公分？', expression: '公分→複合',
+          answer: '3公尺50公分', answers: ['3公尺50公分', '3公尺50', '3米50公分'],
+          hints: ['350÷100＝3 餘 50。', '3 公尺又 50 公分。', '寫成 3 公尺 50 公分。', '答案是 3 公尺 50 公分。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's7', prompt: '4 公尺 5 公分 = 幾公分？', expression: '複合→公分',
+          answer: '405', answers: ['405', '405公分'],
+          hints: ['4×100=400。', '再加 5 公分。', '400+5=405。', '答案是 405。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's8', prompt: '700 公分 = 幾公尺？', expression: '700÷100',
+          answer: '7', answers: ['7', '7公尺'],
+          hints: ['÷100。', '700÷100=7。', '答案 7 公尺。', '答案是 7。'],
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w1',
+          story: '教室黑板長約 2 公尺。用公分來說，大約幾公分？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('2 公尺等於幾公分', ['黑板多高', '教室多寬']),
+          askOp: '怎麼換？',
+          opOptions: choiceWhat('2 × 100', ['2 × 10', '2 + 100']),
+          answer: '200', answers: ['200', '200公分'],
+          hints: ['1 公尺＝100 公分。', '不要乘 10。', '2×100=200。', '答案 200 公分。'],
+          explain: '2 公尺＝200 公分。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w2',
+          story: '小華身高 130 公分。寫成幾公尺幾公分？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('130 公分是幾公尺幾公分', ['小華多重', '差幾公分']),
+          askOp: '怎麼換？',
+          opOptions: choiceWhat('130÷100＝1餘30', ['130÷10', '130−100']),
+          answer: '1公尺30公分', answers: ['1公尺30公分', '1公尺30', '1米30公分'],
+          hints: ['100 公分＝1 公尺。', '還剩 30 公分。', '是 1 公尺 30 公分。', '答案是 1 公尺 30 公分。'],
+          explain: '130 公分＝1 公尺 30 公分。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w3',
+          story: '媽媽買了 1 公尺 80 公分的布。這段布一共幾公分？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('一共幾公分', ['布有幾公尺', '差幾公分']),
+          askOp: '怎麼算？',
+          opOptions: choiceWhat('1×100+80', ['1×10+80', '180−100']),
+          answer: '180', answers: ['180', '180公分'],
+          hints: ['1 公尺＝100 公分。', '100+80=180。', '答案 180 公分。', '答案是 180。'],
+          explain: '1 公尺 80 公分＝180 公分。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w4',
+          story: '操場跑道一圈約 400 公分的標記繩（練習用）。合幾公尺？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('400 公分等於幾公尺', ['跑道幾圈', '差幾公分']),
+          askOp: '怎麼換？',
+          opOptions: choiceWhat('400 ÷ 100', ['400 ÷ 10', '400 − 100']),
+          answer: '4', answers: ['4', '4公尺'],
+          hints: ['公分÷100＝公尺。', '400÷100=4。', '答案 4 公尺。', '答案是 4。'],
+          explain: '400 公分＝4 公尺。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w5',
+          story: '桌面長 1 公尺，又延長 25 公分。現在桌面長幾公分？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('現在長幾公分', ['原來幾公尺', '延長幾公分']),
+          askOp: '怎麼算？',
+          opOptions: choiceWhat('100 + 25', ['1 + 25', '100 × 25']),
+          answer: '125', answers: ['125', '125公分'],
+          hints: ['先把 1 公尺換成 100 公分。', '再加 25。', '100+25=125。', '答案 125。'],
+          explain: '100+25=125 公分。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w6',
+          story: '繩子長 3 公尺，剪掉 50 公分。還剩幾公分？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('還剩幾公分', ['剪掉幾公分', '原本幾公尺']),
+          askOp: '怎麼算？',
+          opOptions: choiceWhat('300 − 50', ['3 − 50', '300 + 50']),
+          answer: '250', answers: ['250', '250公分'],
+          hints: ['3 公尺＝300 公分。', '300−50=250。', '還剩 250 公分。', '答案是 250。'],
+          explain: '300−50=250 公分。',
+          pitfall: 'unit'
+        }),
+        errorP({
+          id: 'e1', title: '換算錯哪？', expression: '2 公尺 = ? 公分',
+          correctAnswer: '200',
+          lines: [
+            { text: '1 公尺＝100 公分', ok: true },
+            { text: '所以 2 公尺＝2×100=200 公分', ok: true },
+            { text: '有人做成 2×10=20 公分', ok: false, why: '公尺換公分是 ×100，不是 ×10（那是公分換毫米）。' }
+          ],
+          wrongIndex: 2,
+          why: '2 公尺＝200 公分。'
+        }),
+        errorP({
+          id: 'e2', title: '複合單位錯哪？', expression: '1 公尺 20 公分 = ? 公分',
+          correctAnswer: '120',
+          lines: [
+            { text: '1 公尺先換成 100 公分', ok: true },
+            { text: '再加後面的 20 公分 → 120', ok: true },
+            { text: '有人直接把數字黏成 120 卻說成「1×20=20」', ok: false, why: '不能只乘後面的 20；要 100+20=120。' }
+          ],
+          wrongIndex: 2,
+          why: '1 公尺 20 公分＝120 公分。'
+        }),
+        errorP({
+          id: 'e3', title: '哪一步想反了？', expression: '500 公分 = ? 公尺',
+          correctAnswer: '5',
+          lines: [
+            { text: '公分換成公尺要÷100', ok: true },
+            { text: '500÷100=5', ok: true },
+            { text: '有人做成 500×100=50000', ok: false, why: '小單位換大單位要用除法，不是乘法。' }
+          ],
+          wrongIndex: 2,
+          why: '500 公分＝5 公尺。'
+        }),
+        errorP({
+          id: 'e4', title: '餘數處理錯哪？', expression: '250 公分 = ? 公尺 ? 公分',
+          correctAnswer: '2公尺50公分',
+          lines: [
+            { text: '250÷100＝2 餘 50', ok: true },
+            { text: '所以是 2 公尺 50 公分', ok: true },
+            { text: '有人寫成 2 公尺 5 公分（餘數少寫一個 0）', ok: false, why: '餘數是 50 公分，不是 5 公分。' }
+          ],
+          wrongIndex: 2,
+          why: '250 公分＝2 公尺 50 公分。'
+        })
+      ]),
+
       L('m22-review1', '小小複習', '乘除與生活量', 'review', ['recap'], [
         recap({
           id: 'r1', title: '二年級下・小小複習',
@@ -459,7 +627,7 @@ module.exports = function (h) {
             { q: '18 ÷ 2 = ?', a: '9', answers: ['9'], tip: '對半分' },
             { q: '10 × 6 = ?', a: '60', answers: ['60'], tip: '加一個 0' },
             { q: '2 點再過 30 分是？', a: '2點30分', answers: ['2點30分', '2:30', '兩點三十分'], tip: '時間' },
-            { q: '30 ÷ 5 = ?', a: '6', answers: ['6'], tip: '除法' }
+            { q: '3 公尺 = 幾公分？', a: '300', answers: ['300', '300公分'], tip: '×100' }
           ]
         })
       ], { review: true })

@@ -332,7 +332,7 @@ ROUTES['2-2'] = require('./math-banks/route-2-2')(BANK_HELPERS);
 
 // ---- 3-1 ----
 ROUTES['3-1'] = {
-  meta: { label: '三年級上學期', track: '課綱進度', focus: '多位數乘除、分數初步、周長', units: 5 },
+  meta: { label: '三年級上學期', track: '課綱進度', focus: '多位數乘除、分數初步、周長、毫米公分換算', units: 6 },
   lessons: [
     L('m31-calc1', '兩位數×一位數', '直式乘法', 'calc', ['scaffold', 'error'], [
       scaffold({
@@ -429,13 +429,93 @@ ROUTES['3-1'] = {
         pitfall: 'unit'
       })
     ]),
+    L('m31-measure1', '毫米與公分換算', '1 公分＝10 毫米', 'measure', ['scaffold', 'word', 'error'], [
+      scaffold({
+        id: 's1', prompt: '1 公分 = 幾毫米？', expression: '換算',
+        answer: '10', answers: ['10', '10毫米'],
+        hints: ['毫米比公分小。', '1 公分＝10 毫米。', '記住：×10。', '答案是 10。'],
+        pitfall: 'unit',
+        companionAsk: '尺上小小的一格常常是毫米喔！'
+      }),
+      scaffold({
+        id: 's2', prompt: '3 公分 = 幾毫米？', expression: '3×10',
+        answer: '30', answers: ['30', '30毫米'],
+        hints: ['1 公分＝10 毫米。', '3×10=30。', '答案 30。', '答案是 30。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's3', prompt: '50 毫米 = 幾公分？', expression: '50÷10',
+        answer: '5', answers: ['5', '5公分'],
+        hints: ['毫米換成公分÷10。', '50÷10=5。', '答案 5 公分。', '答案是 5。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's4', prompt: '2 公分 5 毫米 = 幾毫米？', expression: '複合→毫米',
+        answer: '25', answers: ['25', '25毫米'],
+        hints: ['2 公分＝20 毫米。', '再加 5。', '20+5=25。', '答案是 25。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's5', prompt: '47 毫米 = 幾公分幾毫米？', expression: '毫米→複合',
+        answer: '4公分7毫米', answers: ['4公分7毫米', '4公分7'],
+        hints: ['47÷10＝4 餘 7。', '4 公分又 7 毫米。', '寫成 4 公分 7 毫米。', '答案是 4 公分 7 毫米。'],
+        pitfall: 'unit'
+      }),
+      word({
+        id: 'w1',
+        story: '橡皮擦厚 8 毫米。用公分來說是幾公分幾毫米？（不到 1 公分）',
+        askWhat: '求什麼？',
+        whatOptions: choiceWhat('8 毫米是幾公分幾毫米', ['多重', '多寬']),
+        askOp: '怎麼想？',
+        opOptions: choiceWhat('還不滿 1 公分，是 0 公分 8 毫米', ['8 公分', '80 公分']),
+        answer: '0公分8毫米', answers: ['0公分8毫米', '8毫米', '0公分8'],
+        hints: ['10 毫米才滿 1 公分。', '8＜10，所以是 0 公分 8 毫米。', '也可以只寫 8 毫米。', '答案是 0 公分 8 毫米。'],
+        explain: '8 毫米＝0 公分 8 毫米。',
+        pitfall: 'unit'
+      }),
+      word({
+        id: 'w2',
+        story: '一枝鉛筆芯露出 1 公分 2 毫米。合起來幾毫米？',
+        askWhat: '求什麼？',
+        whatOptions: choiceWhat('一共幾毫米', ['幾公分', '差幾毫米']),
+        askOp: '怎麼算？',
+        opOptions: choiceWhat('1×10+2', ['1×100+2', '12−10']),
+        answer: '12', answers: ['12', '12毫米'],
+        hints: ['1 公分＝10 毫米。', '10+2=12。', '答案 12 毫米。', '答案是 12。'],
+        explain: '1 公分 2 毫米＝12 毫米。',
+        pitfall: 'unit'
+      }),
+      errorP({
+        id: 'e1', title: '換算錯哪？', expression: '4 公分 = ? 毫米',
+        correctAnswer: '40',
+        lines: [
+          { text: '1 公分＝10 毫米', ok: true },
+          { text: '4×10=40', ok: true },
+          { text: '有人做成 4×100=400（跟公尺換公分搞混）', ok: false, why: '公分換毫米是 ×10，不是 ×100。' }
+        ],
+        wrongIndex: 2,
+        why: '4 公分＝40 毫米。'
+      }),
+      errorP({
+        id: 'e2', title: '複合單位錯哪？', expression: '3 公分 6 毫米 = ? 毫米',
+        correctAnswer: '36',
+        lines: [
+          { text: '3 公分＝30 毫米', ok: true },
+          { text: '30+6=36', ok: true },
+          { text: '有人寫成 3+6=9 毫米', ok: false, why: '公分要先×10 再加毫米，不能直接把數字相加。' }
+        ],
+        wrongIndex: 2,
+        why: '3 公分 6 毫米＝36 毫米。'
+      })
+    ]),
     L('m31-review1', '小小複習', '乘除・分數・周長', 'review', ['recap'], [
       recap({
         id: 'r1', title: '三年級上・小小複習',
         questions: [
           { q: '14 × 5 = ?', a: '70', answers: ['70'], tip: '直式' },
           { q: '把蛋糕分 5 等份，一份是？', a: '1/5', answers: ['1/5', '⅕', '五分之一'], tip: '單位分數' },
-          { q: '長 5、寬 2 的長方形周長？', a: '14', answers: ['14'], tip: '(5+2)×2' }
+          { q: '長 5、寬 2 的長方形周長？', a: '14', answers: ['14'], tip: '(5+2)×2' },
+          { q: '2 公分 = 幾毫米？', a: '20', answers: ['20', '20毫米'], tip: '×10' }
         ]
       })
     ], { review: true })
@@ -444,7 +524,7 @@ ROUTES['3-1'] = {
 
 // ---- 3-2 ----
 ROUTES['3-2'] = {
-  meta: { label: '三年級下學期', track: '課綱進度', focus: '有餘數除法、分數加減、面積、小數初步', units: 5 },
+  meta: { label: '三年級下學期', track: '課綱進度', focus: '有餘數除法、分數加減、面積、小數初步、公里公尺換算', units: 6 },
   lessons: [
     L('m32-calc1', '有餘數的除法', '除不盡也沒關係', 'calc', ['scaffold', 'error', 'word'], [
       scaffold({
@@ -546,13 +626,93 @@ ROUTES['3-2'] = {
         explain: '0.5+0.2=0.7 公尺。'
       })
     ]),
+    L('m32-measure1', '公里與公尺換算', '1 公里＝1000 公尺', 'measure', ['scaffold', 'word', 'error'], [
+      scaffold({
+        id: 's1', prompt: '1 公里 = 幾公尺？', expression: '換算',
+        answer: '1000', answers: ['1000', '1,000', '1000公尺'],
+        hints: ['公里比公尺大很多。', '1 公里＝1000 公尺。', '記住：×1000。', '答案是 1000。'],
+        pitfall: 'unit',
+        companionAsk: '路牌上的公里，要想成一千公尺喔！'
+      }),
+      scaffold({
+        id: 's2', prompt: '3 公里 = 幾公尺？', expression: '3×1000',
+        answer: '3000', answers: ['3000', '3,000', '3000公尺'],
+        hints: ['1 公里＝1000 公尺。', '3×1000=3000。', '答案 3000。', '答案是 3000。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's3', prompt: '5000 公尺 = 幾公里？', expression: '5000÷1000',
+        answer: '5', answers: ['5', '5公里'],
+        hints: ['公尺換成公里÷1000。', '5000÷1000=5。', '答案 5 公里。', '答案是 5。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's4', prompt: '2 公里 300 公尺 = 幾公尺？', expression: '複合→公尺',
+        answer: '2300', answers: ['2300', '2,300', '2300公尺'],
+        hints: ['2×1000=2000。', '再加 300。', '2000+300=2300。', '答案是 2300。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's5', prompt: '4500 公尺 = 幾公里幾公尺？', expression: '公尺→複合',
+        answer: '4公里500公尺', answers: ['4公里500公尺', '4公里500'],
+        hints: ['4500÷1000＝4 餘 500。', '4 公里又 500 公尺。', '寫成 4 公里 500 公尺。', '答案是 4 公里 500 公尺。'],
+        pitfall: 'unit'
+      }),
+      word({
+        id: 'w1',
+        story: '從家到學校大約 2 公里。用公尺說是幾公尺？',
+        askWhat: '求什麼？',
+        whatOptions: choiceWhat('2 公里等於幾公尺', ['要走幾分鐘', '差幾公尺']),
+        askOp: '怎麼換？',
+        opOptions: choiceWhat('2 × 1000', ['2 × 100', '2 × 10']),
+        answer: '2000', answers: ['2000', '2,000', '2000公尺'],
+        hints: ['1 公里＝1000 公尺。', '不要乘 100。', '2×1000=2000。', '答案 2000 公尺。'],
+        explain: '2 公里＝2000 公尺。',
+        pitfall: 'unit'
+      }),
+      word({
+        id: 'w2',
+        story: '腳踏車騎了 1 公里 250 公尺。一共幾公尺？',
+        askWhat: '求什麼？',
+        whatOptions: choiceWhat('一共幾公尺', ['騎了幾公里', '還差幾公尺']),
+        askOp: '怎麼算？',
+        opOptions: choiceWhat('1×1000+250', ['1×100+250', '1250−1000']),
+        answer: '1250', answers: ['1250', '1,250', '1250公尺'],
+        hints: ['1 公里＝1000 公尺。', '1000+250=1250。', '答案 1250。', '答案是 1250。'],
+        explain: '1 公里 250 公尺＝1250 公尺。',
+        pitfall: 'unit'
+      }),
+      errorP({
+        id: 'e1', title: '換算錯哪？', expression: '2 公里 = ? 公尺',
+        correctAnswer: '2000',
+        lines: [
+          { text: '1 公里＝1000 公尺', ok: true },
+          { text: '2×1000=2000', ok: true },
+          { text: '有人做成 2×100=200 公尺', ok: false, why: '公里換公尺是 ×1000，不是 ×100（那是公尺換公分）。' }
+        ],
+        wrongIndex: 2,
+        why: '2 公里＝2000 公尺。'
+      }),
+      errorP({
+        id: 'e2', title: '哪一步想反了？', expression: '3000 公尺 = ? 公里',
+        correctAnswer: '3',
+        lines: [
+          { text: '公尺換成公里要÷1000', ok: true },
+          { text: '3000÷1000=3', ok: true },
+          { text: '有人做成 3000×1000', ok: false, why: '小單位換大單位要用除法。' }
+        ],
+        wrongIndex: 2,
+        why: '3000 公尺＝3 公里。'
+      })
+    ]),
     L('m32-review1', '小小複習', '餘數・分數・面積', 'review', ['recap'], [
       recap({
         id: 'r1', title: '三年級下・小小複習',
         questions: [
           { q: '25 ÷ 4 的餘數是？', a: '1', answers: ['1'], tip: '4×6=24' },
           { q: '4/7 − 1/7 = ?', a: '3/7', answers: ['3/7', '3／7'], tip: '分子減' },
-          { q: '長 7 寬 3 面積？', a: '21', answers: ['21'], tip: '長×寬' }
+          { q: '長 7 寬 3 面積？', a: '21', answers: ['21'], tip: '長×寬' },
+          { q: '2 公里 = 幾公尺？', a: '2000', answers: ['2000', '2,000', '2000公尺'], tip: '×1000' }
         ]
       })
     ], { review: true })
@@ -671,7 +831,7 @@ ROUTES['5-1'] = {
 
 // ---- 5-2 ----
 ROUTES['5-2'] = {
-  meta: { label: '五年級下學期', track: '課綱進度', focus: '比與比值、百分率、速率、圓面積', units: 5 },
+  meta: { label: '五年級下學期', track: '課綱進度', focus: '比與比值、百分率、速率、圓面積、大面積單位換算', units: 6 },
   lessons: [
     L('m52-apply1', '比與比值', '兩個量的關係', 'apply', ['scaffold', 'word'], [
       scaffold({
@@ -761,13 +921,121 @@ ROUTES['5-2'] = {
         explain: 'πr²=154。'
       })
     ]),
+    L('m52-shape2', '大面積單位換算', '公畝、公頃、平方公里', 'shape', ['scaffold', 'word', 'error'], [
+      scaffold({
+        id: 's1', prompt: '1 公畝 = 幾平方公尺？', expression: '換算',
+        answer: '100', answers: ['100', '100平方公尺'],
+        hints: ['1 公畝＝100 平方公尺。', '像邊長 10 公尺的正方形。', '記住：×100。', '答案是 100。'],
+        pitfall: 'unit',
+        companionAsk: '農場、操場常用公畝、公頃喔！'
+      }),
+      scaffold({
+        id: 's2', prompt: '1 公頃 = 幾公畝？', expression: '換算',
+        answer: '100', answers: ['100', '100公畝'],
+        hints: ['1 公頃＝100 公畝。', '也等於 10000 平方公尺。', '答案 100。', '答案是 100。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's3', prompt: '1 公頃 = 幾平方公尺？', expression: '換算',
+        answer: '10000', answers: ['10000', '10,000', '10000平方公尺'],
+        hints: ['1 公頃＝100 公畝，1 公畝＝100 平方公尺。', '100×100=10000。', '答案 10000。', '答案是 10000。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's4', prompt: '1 平方公里 = 幾公頃？', expression: '換算',
+        answer: '100', answers: ['100', '100公頃'],
+        hints: ['1 平方公里＝100 公頃。', '也等於 1000000 平方公尺。', '答案 100。', '答案是 100。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's5', prompt: '3 公頃 = 幾平方公尺？', expression: '3×10000',
+        answer: '30000', answers: ['30000', '30,000', '30000平方公尺'],
+        hints: ['1 公頃＝10000 平方公尺。', '3×10000=30000。', '答案 30000。', '答案是 30000。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's6', prompt: '500 公畝 = 幾公頃？', expression: '500÷100',
+        answer: '5', answers: ['5', '5公頃'],
+        hints: ['1 公頃＝100 公畝。', '500÷100=5。', '答案 5 公頃。', '答案是 5。'],
+        pitfall: 'unit'
+      }),
+      word({
+        id: 'w1',
+        story: '校園操場大約 2 公頃。換成平方公尺是多少？',
+        askWhat: '求什麼？',
+        whatOptions: choiceWhat('2 公頃等於幾平方公尺', ['操場多長', '幾公畝']),
+        askOp: '怎麼換？',
+        opOptions: choiceWhat('2 × 10000', ['2 × 100', '2 × 1000']),
+        answer: '20000', answers: ['20000', '20,000', '20000平方公尺'],
+        hints: ['1 公頃＝10000 平方公尺。', '2×10000=20000。', '答案 20000。', '答案是 20000。'],
+        explain: '2 公頃＝20000 平方公尺。',
+        pitfall: 'unit'
+      }),
+      word({
+        id: 'w2',
+        story: '農場有 4 公頃菜圃。合幾公畝？',
+        askWhat: '求什麼？',
+        whatOptions: choiceWhat('4 公頃等於幾公畝', ['幾平方公尺', '差幾公畝']),
+        askOp: '怎麼換？',
+        opOptions: choiceWhat('4 × 100', ['4 × 10000', '4 × 10']),
+        answer: '400', answers: ['400', '400公畝'],
+        hints: ['1 公頃＝100 公畝。', '4×100=400。', '答案 400。', '答案是 400。'],
+        explain: '4 公頃＝400 公畝。',
+        pitfall: 'unit'
+      }),
+      word({
+        id: 'w3',
+        story: '地圖上一個區域標示 2 平方公里。合幾公頃？',
+        askWhat: '求什麼？',
+        whatOptions: choiceWhat('2 平方公里等於幾公頃', ['幾平方公尺', '幾公畝']),
+        askOp: '怎麼換？',
+        opOptions: choiceWhat('2 × 100', ['2 × 1000', '2 × 10000']),
+        answer: '200', answers: ['200', '200公頃'],
+        hints: ['1 平方公里＝100 公頃。', '2×100=200。', '答案 200。', '答案是 200。'],
+        explain: '2 平方公里＝200 公頃。',
+        pitfall: 'unit'
+      }),
+      errorP({
+        id: 'e1', title: '公頃換算錯哪？', expression: '1 公頃 = ? 平方公尺',
+        correctAnswer: '10000',
+        lines: [
+          { text: '1 公頃＝100 公畝', ok: true },
+          { text: '1 公畝＝100 平方公尺，所以 100×100=10000', ok: true },
+          { text: '有人做成 1 公頃＝100 平方公尺', ok: false, why: '那是 1 公畝；1 公頃是 10000 平方公尺。' }
+        ],
+        wrongIndex: 2,
+        why: '1 公頃＝10000 平方公尺。'
+      }),
+      errorP({
+        id: 'e2', title: '平方公里錯哪？', expression: '1 平方公里 = ? 公頃',
+        correctAnswer: '100',
+        lines: [
+          { text: '1 平方公里＝100 公頃', ok: true },
+          { text: '有人做成 1 平方公里＝1000 公頃', ok: false, why: '倍率是 100，不是 1000。' }
+        ],
+        wrongIndex: 1,
+        why: '1 平方公里＝100 公頃。'
+      }),
+      errorP({
+        id: 'e3', title: '公畝公頃搞混哪？', expression: '300 公畝 = ? 公頃',
+        correctAnswer: '3',
+        lines: [
+          { text: '1 公頃＝100 公畝', ok: true },
+          { text: '300÷100=3', ok: true },
+          { text: '有人做成 300×100=30000', ok: false, why: '公畝換公頃是÷100，不是×100。' }
+        ],
+        wrongIndex: 2,
+        why: '300 公畝＝3 公頃。'
+      })
+    ]),
     L('m52-review1', '小小複習', '比・百分率・速率', 'review', ['recap'], [
       recap({
         id: 'r1', title: '五年級下・小小複習',
         questions: [
           { q: '8:12 化簡？', a: '2:3', answers: ['2:3', '2：3'], tip: '÷4' },
           { q: '0.5 = ?%', a: '50', answers: ['50', '50%'], tip: '×100' },
-          { q: '距離60、時間3，速率？', a: '20', answers: ['20'], tip: '÷' }
+          { q: '距離60、時間3，速率？', a: '20', answers: ['20'], tip: '÷' },
+          { q: '1 公頃 = 幾平方公尺？', a: '10000', answers: ['10000', '10,000', '10000平方公尺'], tip: '100×100' }
         ]
       })
     ], { review: true })

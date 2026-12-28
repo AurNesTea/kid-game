@@ -327,7 +327,13 @@
   });
 
   function normalizeAnswer(s) {
-    return String(s == null ? '' : s).trim().replace(/\s+/g, '').replace(/／/g, '/').replace(/：/g, ':');
+    // Strip spaces and thousand separators so 10000 / 10,000 / 10，000 match.
+    return String(s == null ? '' : s)
+      .trim()
+      .replace(/\s+/g, '')
+      .replace(/[,，]/g, '')
+      .replace(/／/g, '/')
+      .replace(/：/g, ':');
   }
   function answersMatch(input, answers) {
     var a = normalizeAnswer(input).toLowerCase();

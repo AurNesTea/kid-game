@@ -5,7 +5,7 @@ module.exports = function (h) {
   var L = h.L, scaffold = h.scaffold, word = h.word, errorP = h.errorP, recap = h.recap, choiceWhat = h.choiceWhat;
 
   return {
-    meta: { label: '四年級下學期', track: '課綱進度', focus: '分數小數運算、四則、面積、平均', units: 5 },
+    meta: { label: '四年級下學期', track: '課綱進度', focus: '分數小數運算、四則、面積、平均、平方公尺平方公分換算', units: 6 },
     lessons: [
       L('m42-frac1', '異分母分數加減入門', '先通分', 'frac', ['scaffold', 'error'], [
         scaffold({
@@ -488,6 +488,174 @@ module.exports = function (h) {
         })
       ]),
 
+      L('m42-shape2', '平方公尺與平方公分', '1 平方公尺＝10000 平方公分', 'shape', ['scaffold', 'word', 'error'], [
+        scaffold({
+          id: 's1', prompt: '1 平方公尺 = 幾平方公分？', expression: '換算',
+          answer: '10000', answers: ['10000', '10,000', '10000平方公分'],
+          hints: ['邊長 1 公尺＝100 公分。', '面積要 100×100。', '等於 10000 平方公分。', '答案是 10000。'],
+          pitfall: 'unit',
+          companionAsk: '面積換算，邊要乘兩次喔！'
+        }),
+        scaffold({
+          id: 's2', prompt: '2 平方公尺 = 幾平方公分？', expression: '2×10000',
+          answer: '20000', answers: ['20000', '20,000', '20000平方公分'],
+          hints: ['1 平方公尺＝10000 平方公分。', '2×10000=20000。', '答案 20000。', '答案是 20000。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's3', prompt: '30000 平方公分 = 幾平方公尺？', expression: '30000÷10000',
+          answer: '3', answers: ['3', '3平方公尺'],
+          hints: ['÷10000。', '30000÷10000=3。', '答案 3 平方公尺。', '答案是 3。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's4', prompt: '邊長 1 公尺的正方形，面積幾平方公分？', expression: '100×100',
+          answer: '10000', answers: ['10000', '10,000', '10000平方公分'],
+          hints: ['邊長換成公分是 100。', '面積 100×100。', '等於 10000。', '答案是 10000。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's5', prompt: '0.5 平方公尺 = 幾平方公分？', expression: '0.5×10000',
+          answer: '5000', answers: ['5000', '5,000', '5000平方公分'],
+          hints: ['一半的 10000。', '0.5×10000=5000。', '答案 5000。', '答案是 5000。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's6', prompt: '25000 平方公分 = 幾平方公尺？', expression: '25000÷10000',
+          answer: '2.5', answers: ['2.5', '2.5平方公尺', '5/2'],
+          hints: ['25000÷10000。', '等於 2.5。', '答案 2.5 平方公尺。', '答案是 2.5。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's7', prompt: '4 平方公尺 = 幾平方公分？', expression: '4×10000',
+          answer: '40000', answers: ['40000', '40,000', '40000平方公分'],
+          hints: ['×10000。', '4×10000=40000。', '答案 40000。', '答案是 40000。'],
+          pitfall: 'unit'
+        }),
+        scaffold({
+          id: 's8', prompt: '長 2 公尺、寬 1 公尺的長方形，面積幾平方公分？', expression: '先算平方公尺再換',
+          answer: '20000', answers: ['20000', '20,000', '20000平方公分'],
+          hints: ['面積先用公尺：2×1=2 平方公尺。', '再×10000。', '2×10000=20000。', '答案是 20000。'],
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w1',
+          story: '教室地板一塊地磚標示 1 平方公尺。換成平方公分是多少？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('1 平方公尺等於幾平方公分', ['地磚幾塊', '邊長幾公分']),
+          askOp: '怎麼換？',
+          opOptions: choiceWhat('100 × 100 = 10000', ['100', '1000']),
+          answer: '10000', answers: ['10000', '10,000', '10000平方公分'],
+          hints: ['邊長各 100 公分。', '面積乘兩次。', '不是 100。', '答案 10000。'],
+          explain: '1 平方公尺＝10000 平方公分。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w2',
+          story: '桌面面積 5000 平方公分。這是幾平方公尺？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('5000 平方公分等於幾平方公尺', ['桌面多長', '差幾平方公分']),
+          askOp: '怎麼換？',
+          opOptions: choiceWhat('5000 ÷ 10000', ['5000 ÷ 100', '5000 × 10000']),
+          answer: '0.5', answers: ['0.5', '0.5平方公尺', '1/2'],
+          hints: ['÷10000。', '5000÷10000=0.5。', '答案 0.5。', '答案是 0.5。'],
+          explain: '5000 平方公分＝0.5 平方公尺。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w3',
+          story: '花園小徑鋪了 3 平方公尺的磁磚。一共幾平方公分？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('3 平方公尺等於幾平方公分', ['鋪了幾塊', '小徑多長']),
+          askOp: '怎麼換？',
+          opOptions: choiceWhat('3 × 10000', ['3 × 100', '3 × 1000']),
+          answer: '30000', answers: ['30000', '30,000', '30000平方公分'],
+          hints: ['×10000。', '3×10000=30000。', '答案 30000。', '答案是 30000。'],
+          explain: '3 平方公尺＝30000 平方公分。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w4',
+          story: '美術紙面積 20000 平方公分。合幾平方公尺？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('20000 平方公分等於幾平方公尺', ['紙多長', '差幾平方公分']),
+          askOp: '怎麼換？',
+          opOptions: choiceWhat('20000 ÷ 10000', ['20000 ÷ 100', '20000 × 10000']),
+          answer: '2', answers: ['2', '2平方公尺'],
+          hints: ['÷10000。', '20000÷10000=2。', '答案 2。', '答案是 2。'],
+          explain: '20000 平方公分＝2 平方公尺。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w5',
+          story: '正方形地毯邊長 200 公分。面積幾平方公尺？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('面積幾平方公尺', ['邊長幾公尺', '周長多少']),
+          askOp: '怎麼想？',
+          opOptions: choiceWhat('邊長 2 公尺，面積 2×2=4', ['200×200 再不管單位', '邊長加總']),
+          answer: '4', answers: ['4', '4平方公尺'],
+          hints: ['200 公分＝2 公尺。', '面積 2×2=4 平方公尺。', '答案 4。', '答案是 4。'],
+          explain: '邊長 2 公尺，面積 4 平方公尺。',
+          pitfall: 'unit'
+        }),
+        word({
+          id: 'w6',
+          story: '黑板面積約 2.5 平方公尺。換成平方公分是多少？',
+          askWhat: '求什麼？',
+          whatOptions: choiceWhat('2.5 平方公尺等於幾平方公分', ['黑板多高', '差幾平方公尺']),
+          askOp: '怎麼換？',
+          opOptions: choiceWhat('2.5 × 10000', ['2.5 × 100', '2.5 × 1000']),
+          answer: '25000', answers: ['25000', '25,000', '25000平方公分'],
+          hints: ['×10000。', '2.5×10000=25000。', '答案 25000。', '答案是 25000。'],
+          explain: '2.5 平方公尺＝25000 平方公分。',
+          pitfall: 'unit'
+        }),
+        errorP({
+          id: 'e1', title: '面積換算錯哪？', expression: '1 平方公尺 = ? 平方公分',
+          correctAnswer: '10000',
+          lines: [
+            { text: '1 公尺＝100 公分', ok: true },
+            { text: '面積是邊×邊，所以 100×100=10000', ok: true },
+            { text: '有人做成 1 平方公尺＝100 平方公分', ok: false, why: '長度倍率 100，面積要乘兩次變成 10000。' }
+          ],
+          wrongIndex: 2,
+          why: '1 平方公尺＝10000 平方公分。'
+        }),
+        errorP({
+          id: 'e2', title: '常見誤區在哪？', expression: '1 平方公尺 = ? 平方公分',
+          correctAnswer: '10000',
+          lines: [
+            { text: '有人想到周長或長度就寫 100', ok: false, why: '那是長度換算；面積不是 100。' },
+            { text: '正確算法：100×100=10000', ok: true },
+            { text: '也可以記口訣：平方公尺換平方公分×10000', ok: true }
+          ],
+          wrongIndex: 0,
+          why: '不要把長度的 ×100 直接拿去當面積倍率。'
+        }),
+        errorP({
+          id: 'e3', title: '哪一步乘錯了？', expression: '2 平方公尺 = ? 平方公分',
+          correctAnswer: '20000',
+          lines: [
+            { text: '1 平方公尺＝10000 平方公分', ok: true },
+            { text: '2×10000=20000', ok: true },
+            { text: '有人做成 2×100=200', ok: false, why: '用了長度倍率；面積要×10000。' }
+          ],
+          wrongIndex: 2,
+          why: '2 平方公尺＝20000 平方公分。'
+        }),
+        errorP({
+          id: 'e4', title: '除法方向錯哪？', expression: '20000 平方公分 = ? 平方公尺',
+          correctAnswer: '2',
+          lines: [
+            { text: '平方公分換成平方公尺要÷10000', ok: true },
+            { text: '20000÷10000=2', ok: true },
+            { text: '有人做成 20000×10000', ok: false, why: '小單位換大單位要用除法。' }
+          ],
+          wrongIndex: 2,
+          why: '20000 平方公分＝2 平方公尺。'
+        })
+      ]),
+
       L('m42-review1', '小小複習', '分數小數・面積・平均', 'review', ['recap'], [
         recap({
           id: 'r1', title: '四年級下・小小複習',
@@ -499,7 +667,7 @@ module.exports = function (h) {
             { q: '平行四邊形底 9 高 5 面積？', a: '45', answers: ['45'], tip: '底×高' },
             { q: '5/6 − 1/3 = ?', a: '1/2', answers: ['1/2', '½'], tip: '通分' },
             { q: '2.4 × 2 = ?', a: '4.8', answers: ['4.8'], tip: '小數乘法' },
-            { q: '50、70、60 平均？', a: '60', answers: ['60'], tip: '總和÷3' }
+            { q: '1 平方公尺 = 幾平方公分？', a: '10000', answers: ['10000', '10,000', '10000平方公分'], tip: '100×100' }
           ]
         })
       ], { review: true })

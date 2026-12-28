@@ -3,7 +3,7 @@
 
 /**
  * Sanity-check thickened math banks and rebuild output.
- * Covers 2-x / 4-x thickened routes plus weight / capacity conversion lessons.
+ * Covers 2-x / 4-x thickened routes plus measure conversion / time lessons.
  */
 var fs = require('fs');
 var path = require('path');
@@ -17,7 +17,8 @@ var TARGETS = {
       'm21-calc1': { scaffold: 8, error: 4 },
       'm21-calc2': { scaffold: 8, error: 4, word: 6 },
       'm21-measure1': { scaffold: 8, word: 6 },
-      'm21-review1': { recap: 1, recapQ: 8 }
+      'm21-measure2': { scaffold: 8, word: 6, error: 4 },
+      'm21-review1': { recap: 1, recapQ: 10 }
     }
   },
   '2-2': {
@@ -41,7 +42,8 @@ var TARGETS = {
     lessons: {
       'm32-measure1': { scaffold: 8, word: 3, error: 3 },
       'm32-measure2': { scaffold: 8, word: 6, error: 4 },
-      'm32-review1': { recap: 1, recapQ: 6 }
+      'm32-measure3': { scaffold: 8, word: 6, error: 4 },
+      'm32-review1': { recap: 1, recapQ: 8 }
     }
   },
   '4-1': {
@@ -61,14 +63,16 @@ var TARGETS = {
       'm42-shape1': { scaffold: 8, word: 6 },
       'm42-shape2': { scaffold: 8, word: 6, error: 4 },
       'm42-apply1': { scaffold: 8, word: 6, error: 4 },
-      'm42-review1': { recap: 1, recapQ: 8 }
+      'm42-measure1': { scaffold: 8, word: 6, error: 4 },
+      'm42-review1': { recap: 1, recapQ: 10 }
     }
   },
   '5-1': {
     lessons: {
       'm51-shape1': { scaffold: 1, word: 1 },
       'm51-measure1': { scaffold: 8, word: 6, error: 4 },
-      'm51-review1': { recap: 1, recapQ: 6 }
+      'm51-measure2': { scaffold: 8, word: 6, error: 4 },
+      'm51-review1': { recap: 1, recapQ: 8 }
     }
   },
   '5-2': {

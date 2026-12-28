@@ -5,7 +5,7 @@ module.exports = function (h) {
   var L = h.L, scaffold = h.scaffold, word = h.word, errorP = h.errorP, recap = h.recap, choiceWhat = h.choiceWhat;
 
   return {
-    meta: { label: '二年級上學期', track: '課綱進度', focus: '100 以內數、兩位數加減進退位、公分、乘法初步', units: 5 },
+    meta: { label: '二年級上學期', track: '課綱進度', focus: '100 以內數、兩位數加減進退位、公分、乘法初步、年月日星期', units: 6 },
     lessons: [
       L('m21-count1', '100 以內與位值', '十位・個位', 'count', ['scaffold', 'error'], [
         scaffold({
@@ -458,7 +458,9 @@ module.exports = function (h) {
         })
       ]),
 
-      L('m21-review1', '小小複習', '位值與進退位', 'review', ['recap'], [
+      require('./lesson-calendar-ymd')(h),
+
+      L('m21-review1', '小小複習', '位值・進退位・日曆', 'review', ['recap'], [
         recap({
           id: 'r1', title: '二年級上・小小複習',
           questions: [
@@ -468,8 +470,10 @@ module.exports = function (h) {
             { q: '64 的十位是？', a: '6', answers: ['6'], tip: '左邊' },
             { q: '38 + 27 = ?', a: '65', answers: ['65'], tip: '進位' },
             { q: '72 − 45 = ?', a: '27', answers: ['27'], tip: '退位' },
-            { q: '4 個十和 5 個一是？', a: '45', answers: ['45'], tip: '合成' },
-            { q: '3 個 5 合起來是？', a: '15', answers: ['15'], tip: '相同加' }
+            { q: '一年有幾個月？', a: '12', answers: ['12', '12個月'], tip: '年月' },
+            { q: '一星期有幾天？', a: '7', answers: ['7', '7天'], tip: '星期' },
+            { q: '平年一年幾天？', a: '365', answers: ['365', '365天'], tip: '平年' },
+            { q: '平年二月幾天？', a: '28', answers: ['28', '28天'], tip: '二月' }
           ]
         })
       ], { review: true })

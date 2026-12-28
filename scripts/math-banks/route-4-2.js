@@ -5,7 +5,7 @@ module.exports = function (h) {
   var L = h.L, scaffold = h.scaffold, word = h.word, errorP = h.errorP, recap = h.recap, choiceWhat = h.choiceWhat;
 
   return {
-    meta: { label: '四年級下學期', track: '課綱進度', focus: '分數小數運算、四則、面積、平均、平方公尺平方公分換算', units: 6 },
+    meta: { label: '四年級下學期', track: '課綱進度', focus: '分數小數運算、四則、面積、平均、平方公尺平方公分換算、24小時制與跨日時間', units: 7 },
     lessons: [
       L('m42-frac1', '異分母分數加減入門', '先通分', 'frac', ['scaffold', 'error'], [
         scaffold({
@@ -656,7 +656,9 @@ module.exports = function (h) {
         })
       ]),
 
-      L('m42-review1', '小小複習', '分數小數・面積・平均', 'review', ['recap'], [
+      require('./lesson-time-24h')(h),
+
+      L('m42-review1', '小小複習', '分數小數・面積・平均・時間', 'review', ['recap'], [
         recap({
           id: 'r1', title: '四年級下・小小複習',
           questions: [
@@ -666,8 +668,10 @@ module.exports = function (h) {
             { q: '3.5 + 1.25 = ?', a: '4.75', answers: ['4.75'], tip: '對齊小數點' },
             { q: '平行四邊形底 9 高 5 面積？', a: '45', answers: ['45'], tip: '底×高' },
             { q: '5/6 − 1/3 = ?', a: '1/2', answers: ['1/2', '½'], tip: '通分' },
-            { q: '2.4 × 2 = ?', a: '4.8', answers: ['4.8'], tip: '小數乘法' },
-            { q: '1 平方公尺 = 幾平方公分？', a: '10000', answers: ['10000', '10,000', '10000平方公分'], tip: '100×100' }
+            { q: '下午 2 點的 24 小時制？', a: '14:00', answers: ['14:00', '14', '14點'], tip: '+12' },
+            { q: '1 平方公尺 = 幾平方公分？', a: '10000', answers: ['10000', '10,000', '10000平方公分'], tip: '100×100' },
+            { q: '上午 9:00 到下午 1:00 經過幾小時？', a: '4', answers: ['4', '4小時', '4時'], tip: '跨午' },
+            { q: '23:00 再過 2 小時是？', a: '01:00', answers: ['01:00', '1:00', '1點', '凌晨1點'], tip: '跨日' }
           ]
         })
       ], { review: true })

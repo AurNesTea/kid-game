@@ -527,7 +527,7 @@ ROUTES['3-1'] = {
 
 // ---- 3-2 ----
 ROUTES['3-2'] = {
-  meta: { label: '三年級下學期', track: '課綱進度', focus: '有餘數除法、分數加減、面積、小數初步、公分毫米一位小數換算、公斤公克', units: 7 },
+  meta: { label: '三年級下學期', track: '課綱進度', focus: '有餘數除法、分數加減、面積、小數初步、公分毫米一位小數換算、公斤公克、時分秒換算加減', units: 8 },
   lessons: [
     L('m32-calc1', '有餘數的除法', '除不盡也沒關係', 'calc', ['scaffold', 'error', 'word'], [
       scaffold({
@@ -749,7 +749,8 @@ ROUTES['3-2'] = {
       })
     ]),
     require('./math-banks/lesson-weight-kg-g')(BANK_HELPERS),
-    L('m32-review1', '小小複習', '餘數・分數・面積・重量', 'review', ['recap'], [
+    require('./math-banks/lesson-time-hms')(BANK_HELPERS),
+    L('m32-review1', '小小複習', '餘數・分數・面積・重量・時間', 'review', ['recap'], [
       recap({
         id: 'r1', title: '三年級下・小小複習',
         questions: [
@@ -758,7 +759,9 @@ ROUTES['3-2'] = {
           { q: '長 7 寬 3 面積？', a: '21', answers: ['21'], tip: '長×寬' },
           { q: '1 毫米 = ? 公分', a: '0.1', answers: ['0.1', '0.1公分'], tip: '÷10' },
           { q: '1 公斤 = 幾公克？', a: '1000', answers: ['1000', '1,000', '1000公克'], tip: '×1000' },
-          { q: '1050 公克 = 幾公斤幾公克？', a: '1公斤50公克', answers: ['1公斤50公克', '1公斤50'], tip: '÷1000 餘 50' }
+          { q: '1 小時 = 幾分鐘？', a: '60', answers: ['60', '60分', '60分鐘'], tip: '×60' },
+          { q: '2 小時 15 分 = 幾分？', a: '135', answers: ['135', '135分', '135分鐘'], tip: '×60 再加' },
+          { q: '150 秒 = 幾分幾秒？', a: '2分30秒', answers: ['2分30秒', '2分鐘30秒', '2分30'], tip: '÷60' }
         ]
       })
     ], { review: true })
@@ -773,7 +776,7 @@ ROUTES['4-2'] = require('./math-banks/route-4-2')(BANK_HELPERS);
 
 // ---- 5-1 ----
 ROUTES['5-1'] = {
-  meta: { label: '五年級上學期', track: '課綱進度', focus: '因數倍數、分數乘除、小數乘除、體積、體積與容積換算', units: 6 },
+  meta: { label: '五年級上學期', track: '課綱進度', focus: '因數倍數、分數乘除、小數乘除、體積、體積與容積換算、時間乘除', units: 7 },
   lessons: [
     L('m51-calc1', '因數與倍數', '能不能整除', 'calc', ['scaffold', 'word'], [
       scaffold({
@@ -863,7 +866,8 @@ ROUTES['5-1'] = {
       })
     ]),
     require('./math-banks/lesson-volume-capacity')(BANK_HELPERS),
-    L('m51-review1', '小小複習', '因數・分數乘・體積・容積', 'review', ['recap'], [
+    require('./math-banks/lesson-time-muldiv')(BANK_HELPERS),
+    L('m51-review1', '小小複習', '因數・分數乘・體積・容積・時間', 'review', ['recap'], [
       recap({
         id: 'r1', title: '五年級上・小小複習',
         questions: [
@@ -872,7 +876,9 @@ ROUTES['5-1'] = {
           { q: '長2寬2高2 正方體體積？', a: '8', answers: ['8'], tip: '2³' },
           { q: '1 立方公分 = 幾毫升？', a: '1', answers: ['1', '1毫升'], tip: '對應' },
           { q: '1 立方公尺 = 幾公升？', a: '1000', answers: ['1000', '1,000', '1000公升'], tip: '1 度水' },
-          { q: '1 立方公尺 = 幾立方公分？', a: '1000000', answers: ['1000000', '1,000,000', '1000000立方公分'], tip: '100³' }
+          { q: '1時25分 × 3 = ?', a: '4小時15分', answers: ['4小時15分', '4時15分'], tip: '先乘再化聚' },
+          { q: '4時30分 ÷ 3 = ?', a: '1小時30分', answers: ['1小時30分', '1時30分'], tip: '化分再除' },
+          { q: '2日12時 ÷ 5 = 幾小時？', a: '12', answers: ['12', '12小時', '12時'], tip: '化時再除' }
         ]
       })
     ], { review: true })

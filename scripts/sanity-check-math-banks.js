@@ -2,7 +2,8 @@
 'use strict';
 
 /**
- * Sanity-check thickened math banks (2-1, 2-2, 4-1, 4-2) and rebuild output.
+ * Sanity-check thickened math banks and rebuild output.
+ * Covers 2-x / 4-x thickened routes plus weight / capacity conversion lessons.
  */
 var fs = require('fs');
 var path = require('path');
@@ -29,6 +30,20 @@ var TARGETS = {
       'm22-review1': { recap: 1, recapQ: 8 }
     }
   },
+  '3-1': {
+    lessons: {
+      'm31-measure1': { scaffold: 5, word: 2, error: 2 },
+      'm31-measure2': { scaffold: 8, word: 6, error: 4 },
+      'm31-review1': { recap: 1, recapQ: 6 }
+    }
+  },
+  '3-2': {
+    lessons: {
+      'm32-measure1': { scaffold: 8, word: 3, error: 3 },
+      'm32-measure2': { scaffold: 8, word: 6, error: 4 },
+      'm32-review1': { recap: 1, recapQ: 6 }
+    }
+  },
   '4-1': {
     lessons: {
       'm41-count1': { scaffold: 8, error: 4 },
@@ -47,6 +62,20 @@ var TARGETS = {
       'm42-shape2': { scaffold: 8, word: 6, error: 4 },
       'm42-apply1': { scaffold: 8, word: 6, error: 4 },
       'm42-review1': { recap: 1, recapQ: 8 }
+    }
+  },
+  '5-1': {
+    lessons: {
+      'm51-shape1': { scaffold: 1, word: 1 },
+      'm51-measure1': { scaffold: 8, word: 6, error: 4 },
+      'm51-review1': { recap: 1, recapQ: 6 }
+    }
+  },
+  '5-2': {
+    lessons: {
+      'm52-shape2': { scaffold: 5, word: 3, error: 3 },
+      'm52-measure2': { scaffold: 8, word: 6, error: 4 },
+      'm52-review1': { recap: 1, recapQ: 6 }
     }
   }
 };

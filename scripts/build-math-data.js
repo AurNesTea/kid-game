@@ -332,7 +332,7 @@ ROUTES['2-2'] = require('./math-banks/route-2-2')(BANK_HELPERS);
 
 // ---- 3-1 ----
 ROUTES['3-1'] = {
-  meta: { label: '三年級上學期', track: '課綱進度', focus: '多位數乘除、分數初步、周長、毫米公分換算', units: 6 },
+  meta: { label: '三年級上學期', track: '課綱進度', focus: '多位數乘除、分數初步、周長、毫米公分換算、公升毫升', units: 7 },
   lessons: [
     L('m31-calc1', '兩位數×一位數', '直式乘法', 'calc', ['scaffold', 'error'], [
       scaffold({
@@ -508,14 +508,17 @@ ROUTES['3-1'] = {
         why: '3 公分 6 毫米＝36 毫米。'
       })
     ]),
-    L('m31-review1', '小小複習', '乘除・分數・周長', 'review', ['recap'], [
+    require('./math-banks/lesson-capacity-l-ml')(BANK_HELPERS),
+    L('m31-review1', '小小複習', '乘除・分數・周長・容量', 'review', ['recap'], [
       recap({
         id: 'r1', title: '三年級上・小小複習',
         questions: [
           { q: '14 × 5 = ?', a: '70', answers: ['70'], tip: '直式' },
           { q: '把蛋糕分 5 等份，一份是？', a: '1/5', answers: ['1/5', '⅕', '五分之一'], tip: '單位分數' },
           { q: '長 5、寬 2 的長方形周長？', a: '14', answers: ['14'], tip: '(5+2)×2' },
-          { q: '2 公分 = 幾毫米？', a: '20', answers: ['20', '20毫米'], tip: '×10' }
+          { q: '2 公分 = 幾毫米？', a: '20', answers: ['20', '20毫米'], tip: '×10' },
+          { q: '1 公升 = 幾毫升？', a: '1000', answers: ['1000', '1,000', '1000毫升'], tip: '×1000' },
+          { q: '4080 毫升 = 幾公升幾毫升？', a: '4公升80毫升', answers: ['4公升80毫升', '4公升80'], tip: '÷1000 餘 80' }
         ]
       })
     ], { review: true })
@@ -524,7 +527,7 @@ ROUTES['3-1'] = {
 
 // ---- 3-2 ----
 ROUTES['3-2'] = {
-  meta: { label: '三年級下學期', track: '課綱進度', focus: '有餘數除法、分數加減、面積、小數初步、公分毫米一位小數換算', units: 6 },
+  meta: { label: '三年級下學期', track: '課綱進度', focus: '有餘數除法、分數加減、面積、小數初步、公分毫米一位小數換算、公斤公克', units: 7 },
   lessons: [
     L('m32-calc1', '有餘數的除法', '除不盡也沒關係', 'calc', ['scaffold', 'error', 'word'], [
       scaffold({
@@ -745,14 +748,17 @@ ROUTES['3-2'] = {
         why: '1 公尺＝1000 毫米。'
       })
     ]),
-    L('m32-review1', '小小複習', '餘數・分數・面積', 'review', ['recap'], [
+    require('./math-banks/lesson-weight-kg-g')(BANK_HELPERS),
+    L('m32-review1', '小小複習', '餘數・分數・面積・重量', 'review', ['recap'], [
       recap({
         id: 'r1', title: '三年級下・小小複習',
         questions: [
           { q: '25 ÷ 4 的餘數是？', a: '1', answers: ['1'], tip: '4×6=24' },
           { q: '4/7 − 1/7 = ?', a: '3/7', answers: ['3/7', '3／7'], tip: '分子減' },
           { q: '長 7 寬 3 面積？', a: '21', answers: ['21'], tip: '長×寬' },
-          { q: '1 毫米 = ? 公分', a: '0.1', answers: ['0.1', '0.1公分'], tip: '÷10' }
+          { q: '1 毫米 = ? 公分', a: '0.1', answers: ['0.1', '0.1公分'], tip: '÷10' },
+          { q: '1 公斤 = 幾公克？', a: '1000', answers: ['1000', '1,000', '1000公克'], tip: '×1000' },
+          { q: '1050 公克 = 幾公斤幾公克？', a: '1公斤50公克', answers: ['1公斤50公克', '1公斤50'], tip: '÷1000 餘 50' }
         ]
       })
     ], { review: true })
@@ -767,7 +773,7 @@ ROUTES['4-2'] = require('./math-banks/route-4-2')(BANK_HELPERS);
 
 // ---- 5-1 ----
 ROUTES['5-1'] = {
-  meta: { label: '五年級上學期', track: '課綱進度', focus: '因數倍數、分數乘除、小數乘除、體積', units: 5 },
+  meta: { label: '五年級上學期', track: '課綱進度', focus: '因數倍數、分數乘除、小數乘除、體積、體積與容積換算', units: 6 },
   lessons: [
     L('m51-calc1', '因數與倍數', '能不能整除', 'calc', ['scaffold', 'word'], [
       scaffold({
@@ -856,13 +862,17 @@ ROUTES['5-1'] = {
         pitfall: 'unit'
       })
     ]),
-    L('m51-review1', '小小複習', '因數・分數乘・體積', 'review', ['recap'], [
+    require('./math-banks/lesson-volume-capacity')(BANK_HELPERS),
+    L('m51-review1', '小小複習', '因數・分數乘・體積・容積', 'review', ['recap'], [
       recap({
         id: 'r1', title: '五年級上・小小複習',
         questions: [
           { q: '18 是 6 的倍數嗎？(是/否)', a: '是', answers: ['是', '對', 'yes'], tip: '18÷6=3' },
           { q: '1/2 × 2/5 = ?', a: '1/5', answers: ['1/5', '⅕'], tip: '相乘約分' },
-          { q: '長2寬2高2 正方體體積？', a: '8', answers: ['8'], tip: '2³' }
+          { q: '長2寬2高2 正方體體積？', a: '8', answers: ['8'], tip: '2³' },
+          { q: '1 立方公分 = 幾毫升？', a: '1', answers: ['1', '1毫升'], tip: '對應' },
+          { q: '1 立方公尺 = 幾公升？', a: '1000', answers: ['1000', '1,000', '1000公升'], tip: '1 度水' },
+          { q: '1 立方公尺 = 幾立方公分？', a: '1000000', answers: ['1000000', '1,000,000', '1000000立方公分'], tip: '100³' }
         ]
       })
     ], { review: true })
@@ -871,7 +881,7 @@ ROUTES['5-1'] = {
 
 // ---- 5-2 ----
 ROUTES['5-2'] = {
-  meta: { label: '五年級下學期', track: '課綱進度', focus: '比與比值、百分率、速率、圓面積、大面積單位換算', units: 6 },
+  meta: { label: '五年級下學期', track: '課綱進度', focus: '比與比值、百分率、速率、圓面積、大面積單位換算、公噸公斤', units: 7 },
   lessons: [
     L('m52-apply1', '比與比值', '兩個量的關係', 'apply', ['scaffold', 'word'], [
       scaffold({
@@ -1068,14 +1078,17 @@ ROUTES['5-2'] = {
         why: '300 公畝＝3 公頃。'
       })
     ]),
-    L('m52-review1', '小小複習', '比・百分率・速率', 'review', ['recap'], [
+    require('./math-banks/lesson-weight-tonne-kg')(BANK_HELPERS),
+    L('m52-review1', '小小複習', '比・百分率・速率・公噸', 'review', ['recap'], [
       recap({
         id: 'r1', title: '五年級下・小小複習',
         questions: [
           { q: '8:12 化簡？', a: '2:3', answers: ['2:3', '2：3'], tip: '÷4' },
           { q: '0.5 = ?%', a: '50', answers: ['50', '50%'], tip: '×100' },
           { q: '距離60、時間3，速率？', a: '20', answers: ['20'], tip: '÷' },
-          { q: '1 公頃 = 幾平方公尺？', a: '10000', answers: ['10000', '10,000', '10000平方公尺'], tip: '100×100' }
+          { q: '1 公頃 = 幾平方公尺？', a: '10000', answers: ['10000', '10,000', '10000平方公尺'], tip: '100×100' },
+          { q: '1 公噸 = 幾公斤？', a: '1000', answers: ['1000', '1,000', '1000公斤'], tip: '×1000' },
+          { q: '2.5 公噸 = 幾公斤？', a: '2500', answers: ['2500', '2,500', '2500公斤'], tip: '×1000' }
         ]
       })
     ], { review: true })

@@ -524,7 +524,7 @@ ROUTES['3-1'] = {
 
 // ---- 3-2 ----
 ROUTES['3-2'] = {
-  meta: { label: '三年級下學期', track: '課綱進度', focus: '有餘數除法、分數加減、面積、小數初步、公里公尺換算', units: 6 },
+  meta: { label: '三年級下學期', track: '課綱進度', focus: '有餘數除法、分數加減、面積、小數初步、公分毫米一位小數換算', units: 6 },
   lessons: [
     L('m32-calc1', '有餘數的除法', '除不盡也沒關係', 'calc', ['scaffold', 'error', 'word'], [
       scaffold({
@@ -626,83 +626,123 @@ ROUTES['3-2'] = {
         explain: '0.5+0.2=0.7 公尺。'
       })
     ]),
-    L('m32-measure1', '公里與公尺換算', '1 公里＝1000 公尺', 'measure', ['scaffold', 'word', 'error'], [
+    L('m32-measure1', '公分毫米與一位小數', '1 毫米＝0.1 公分', 'measure', ['scaffold', 'word', 'error'], [
       scaffold({
-        id: 's1', prompt: '1 公里 = 幾公尺？', expression: '換算',
-        answer: '1000', answers: ['1000', '1,000', '1000公尺'],
-        hints: ['公里比公尺大很多。', '1 公里＝1000 公尺。', '記住：×1000。', '答案是 1000。'],
+        id: 's1', prompt: '1 毫米 = 幾公分？（寫成小數）', expression: '換算',
+        answer: '0.1', answers: ['0.1', '0.1公分', '.1'],
+        hints: ['10 毫米＝1 公分。', '所以 1 毫米＝0.1 公分。', '十分位的 1。', '答案是 0.1。'],
         pitfall: 'unit',
-        companionAsk: '路牌上的公里，要想成一千公尺喔！'
+        companionAsk: '毫米很小，用小數來說剛好喔！'
       }),
       scaffold({
-        id: 's2', prompt: '3 公里 = 幾公尺？', expression: '3×1000',
-        answer: '3000', answers: ['3000', '3,000', '3000公尺'],
-        hints: ['1 公里＝1000 公尺。', '3×1000=3000。', '答案 3000。', '答案是 3000。'],
+        id: 's2', prompt: '2.7 公分 = 幾毫米？', expression: '小數→毫米',
+        answer: '27', answers: ['27', '27毫米'],
+        hints: ['2.7 公分＝2 公分 7 毫米。', '2 公分＝20 毫米，再加 7。', '20+7=27。', '答案是 27。'],
         pitfall: 'unit'
       }),
       scaffold({
-        id: 's3', prompt: '5000 公尺 = 幾公里？', expression: '5000÷1000',
-        answer: '5', answers: ['5', '5公里'],
-        hints: ['公尺換成公里÷1000。', '5000÷1000=5。', '答案 5 公里。', '答案是 5。'],
+        id: 's3', prompt: '2.7 公分 = 幾公分幾毫米？', expression: '小數→複合',
+        answer: '2公分7毫米', answers: ['2公分7毫米', '2公分7'],
+        hints: ['小數點前是公分。', '十分位是毫米。', '2.7＝2 公分 7 毫米。', '答案是 2 公分 7 毫米。'],
         pitfall: 'unit'
       }),
       scaffold({
-        id: 's4', prompt: '2 公里 300 公尺 = 幾公尺？', expression: '複合→公尺',
-        answer: '2300', answers: ['2300', '2,300', '2300公尺'],
-        hints: ['2×1000=2000。', '再加 300。', '2000+300=2300。', '答案是 2300。'],
+        id: 's4', prompt: '3 公分 4 毫米 = 幾公分？（寫成小數）', expression: '複合→小數',
+        answer: '3.4', answers: ['3.4', '3.4公分'],
+        hints: ['4 毫米＝0.4 公分。', '3+0.4=3.4。', '答案 3.4 公分。', '答案是 3.4。'],
         pitfall: 'unit'
       }),
       scaffold({
-        id: 's5', prompt: '4500 公尺 = 幾公里幾公尺？', expression: '公尺→複合',
-        answer: '4公里500公尺', answers: ['4公里500公尺', '4公里500'],
-        hints: ['4500÷1000＝4 餘 500。', '4 公里又 500 公尺。', '寫成 4 公里 500 公尺。', '答案是 4 公里 500 公尺。'],
+        id: 's5', prompt: '1 公尺 = 幾毫米？', expression: '公尺→毫米',
+        answer: '1000', answers: ['1000', '1,000', '1000毫米'],
+        hints: ['1 公尺＝100 公分。', '1 公分＝10 毫米。', '100×10=1000。', '答案是 1000。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's6', prompt: '3 公尺 = 幾毫米？', expression: '3×1000',
+        answer: '3000', answers: ['3000', '3,000', '3000毫米'],
+        hints: ['1 公尺＝1000 毫米。', '3×1000=3000。', '答案 3000。', '答案是 3000。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's7', prompt: '0.5 公分 = 幾毫米？', expression: '小數→毫米',
+        answer: '5', answers: ['5', '5毫米'],
+        hints: ['0.5 公分就是半公分。', '半公分＝5 毫米。', '答案 5。', '答案是 5。'],
+        pitfall: 'unit'
+      }),
+      scaffold({
+        id: 's8', prompt: '45 毫米 = 幾公分？（寫成小數）', expression: '毫米→小數',
+        answer: '4.5', answers: ['4.5', '4.5公分'],
+        hints: ['45÷10=4.5。', '或 4 公分 5 毫米。', '答案 4.5 公分。', '答案是 4.5。'],
         pitfall: 'unit'
       }),
       word({
         id: 'w1',
-        story: '從家到學校大約 2 公里。用公尺說是幾公尺？',
+        story: '鉛筆芯露出 1.2 公分。換成毫米是多少？',
         askWhat: '求什麼？',
-        whatOptions: choiceWhat('2 公里等於幾公尺', ['要走幾分鐘', '差幾公尺']),
+        whatOptions: choiceWhat('1.2 公分等於幾毫米', ['鉛筆多長', '差幾毫米']),
         askOp: '怎麼換？',
-        opOptions: choiceWhat('2 × 1000', ['2 × 100', '2 × 10']),
-        answer: '2000', answers: ['2000', '2,000', '2000公尺'],
-        hints: ['1 公里＝1000 公尺。', '不要乘 100。', '2×1000=2000。', '答案 2000 公尺。'],
-        explain: '2 公里＝2000 公尺。',
+        opOptions: choiceWhat('1.2×10＝12', ['1.2×100', '1.2+10']),
+        answer: '12', answers: ['12', '12毫米'],
+        hints: ['1 公分＝10 毫米。', '小數一位×10 變毫米。', '1.2×10=12。', '答案 12 毫米。'],
+        explain: '1.2 公分＝12 毫米。',
         pitfall: 'unit'
       }),
       word({
         id: 'w2',
-        story: '腳踏車騎了 1 公里 250 公尺。一共幾公尺？',
+        story: '昆蟲身體長 8 毫米。用公分小數怎麼寫？',
         askWhat: '求什麼？',
-        whatOptions: choiceWhat('一共幾公尺', ['騎了幾公里', '還差幾公尺']),
-        askOp: '怎麼算？',
-        opOptions: choiceWhat('1×1000+250', ['1×100+250', '1250−1000']),
-        answer: '1250', answers: ['1250', '1,250', '1250公尺'],
-        hints: ['1 公里＝1000 公尺。', '1000+250=1250。', '答案 1250。', '答案是 1250。'],
-        explain: '1 公里 250 公尺＝1250 公尺。',
+        whatOptions: choiceWhat('8 毫米等於幾公分', ['昆蟲多重', '差幾毫米']),
+        askOp: '怎麼換？',
+        opOptions: choiceWhat('8÷10＝0.8', ['8×10', '8−10']),
+        answer: '0.8', answers: ['0.8', '0.8公分'],
+        hints: ['毫米÷10＝公分。', '8÷10=0.8。', '答案 0.8 公分。', '答案是 0.8。'],
+        explain: '8 毫米＝0.8 公分。',
+        pitfall: 'unit'
+      }),
+      word({
+        id: 'w3',
+        story: '布條標示 2 公尺。合幾毫米？',
+        askWhat: '求什麼？',
+        whatOptions: choiceWhat('2 公尺等於幾毫米', ['布條幾公分', '差幾毫米']),
+        askOp: '怎麼換？',
+        opOptions: choiceWhat('2 × 1000', ['2 × 100', '2 × 10']),
+        answer: '2000', answers: ['2000', '2,000', '2000毫米'],
+        hints: ['1 公尺＝1000 毫米。', '2×1000=2000。', '答案 2000。', '答案是 2000。'],
+        explain: '2 公尺＝2000 毫米。',
         pitfall: 'unit'
       }),
       errorP({
-        id: 'e1', title: '換算錯哪？', expression: '2 公里 = ? 公尺',
-        correctAnswer: '2000',
+        id: 'e1', title: '小數換算錯哪？', expression: '2.7 公分 = ? 毫米',
+        correctAnswer: '27',
         lines: [
-          { text: '1 公里＝1000 公尺', ok: true },
-          { text: '2×1000=2000', ok: true },
-          { text: '有人做成 2×100=200 公尺', ok: false, why: '公里換公尺是 ×1000，不是 ×100（那是公尺換公分）。' }
+          { text: '2.7 公分＝2 公分 7 毫米', ok: true },
+          { text: '2 公分＝20 毫米，再加 7 → 27', ok: true },
+          { text: '有人做成 2.7×100=270', ok: false, why: '公分換毫米是 ×10，不是 ×100。' }
         ],
         wrongIndex: 2,
-        why: '2 公里＝2000 公尺。'
+        why: '2.7 公分＝27 毫米。'
       }),
       errorP({
-        id: 'e2', title: '哪一步想反了？', expression: '3000 公尺 = ? 公里',
-        correctAnswer: '3',
+        id: 'e2', title: '毫米寫小數錯哪？', expression: '1 毫米 = ? 公分',
+        correctAnswer: '0.1',
         lines: [
-          { text: '公尺換成公里要÷1000', ok: true },
-          { text: '3000÷1000=3', ok: true },
-          { text: '有人做成 3000×1000', ok: false, why: '小單位換大單位要用除法。' }
+          { text: '10 毫米＝1 公分，所以 1 毫米＝0.1 公分', ok: true },
+          { text: '有人寫成 0.01 公分（小數點多移一位）', ok: false, why: '毫米到公分只÷10，是 0.1 不是 0.01。' }
+        ],
+        wrongIndex: 1,
+        why: '1 毫米＝0.1 公分。'
+      }),
+      errorP({
+        id: 'e3', title: '公尺換毫米錯哪？', expression: '1 公尺 = ? 毫米',
+        correctAnswer: '1000',
+        lines: [
+          { text: '1 公尺＝100 公分，1 公分＝10 毫米', ok: true },
+          { text: '100×10=1000', ok: true },
+          { text: '有人做成 1 公尺＝100 毫米', ok: false, why: '漏乘公分到毫米的 ×10；正確是 1000 毫米。' }
         ],
         wrongIndex: 2,
-        why: '3000 公尺＝3 公里。'
+        why: '1 公尺＝1000 毫米。'
       })
     ]),
     L('m32-review1', '小小複習', '餘數・分數・面積', 'review', ['recap'], [
@@ -712,7 +752,7 @@ ROUTES['3-2'] = {
           { q: '25 ÷ 4 的餘數是？', a: '1', answers: ['1'], tip: '4×6=24' },
           { q: '4/7 − 1/7 = ?', a: '3/7', answers: ['3/7', '3／7'], tip: '分子減' },
           { q: '長 7 寬 3 面積？', a: '21', answers: ['21'], tip: '長×寬' },
-          { q: '2 公里 = 幾公尺？', a: '2000', answers: ['2000', '2,000', '2000公尺'], tip: '×1000' }
+          { q: '1 毫米 = ? 公分', a: '0.1', answers: ['0.1', '0.1公分'], tip: '÷10' }
         ]
       })
     ], { review: true })

@@ -5,7 +5,7 @@ module.exports = function (h) {
   var L = h.L, scaffold = h.scaffold, word = h.word, errorP = h.errorP, recap = h.recap, choiceWhat = h.choiceWhat;
 
   return {
-    meta: { label: '四年級上學期', track: '課綱進度', focus: '大數、多位數乘除、等值分數、小數、角度、長度複合換算', units: 6 },
+    meta: { label: '四年級上學期', track: '課綱進度', focus: '大數、多位數乘除、等值分數、小數、角度、公里公尺與長度複合換算', units: 6 },
     lessons: [
       L('m41-count1', '大數與換算', '千、萬', 'count', ['scaffold', 'error'], [
         scaffold({
@@ -381,17 +381,18 @@ module.exports = function (h) {
         })
       ]),
 
-      L('m41-measure1', '長度複合換算', '公里・公尺・公分串起來', 'measure', ['scaffold', 'word', 'error'], [
+      L('m41-measure1', '公里與公尺換算', '1 公里＝1000 公尺・複合長度', 'measure', ['scaffold', 'word', 'error'], [
         scaffold({
           id: 's1', prompt: '1 公里 = 幾公尺？', expression: '換算',
           answer: '1000', answers: ['1000', '1,000', '1000公尺'],
           hints: ['1 公里＝1000 公尺。', '×1000。', '答案 1000。', '答案是 1000。'],
-          pitfall: 'unit'
+          pitfall: 'unit',
+          companionAsk: '四年級才學公里喔！路牌上的數字要想成一千公尺。'
         }),
         scaffold({
-          id: 's2', prompt: '1 公尺 = 幾公分？', expression: '換算',
-          answer: '100', answers: ['100', '100公分'],
-          hints: ['1 公尺＝100 公分。', '×100。', '答案 100。', '答案是 100。'],
+          id: 's2', prompt: '5 公里 = 幾公尺？', expression: '5×1000',
+          answer: '5000', answers: ['5000', '5,000', '5000公尺'],
+          hints: ['1 公里＝1000 公尺。', '5×1000=5000。', '答案 5000。', '答案是 5000。'],
           pitfall: 'unit'
         }),
         scaffold({
@@ -401,9 +402,9 @@ module.exports = function (h) {
           pitfall: 'unit'
         }),
         scaffold({
-          id: 's4', prompt: '2 公尺 40 公分 = 幾公分？', expression: '複合→公分',
-          answer: '240', answers: ['240', '240公分'],
-          hints: ['2×100=200。', '200+40=240。', '答案 240。', '答案是 240。'],
+          id: 's4', prompt: '7000 公尺 = 幾公里？', expression: '7000÷1000',
+          answer: '7', answers: ['7', '7公里'],
+          hints: ['公尺換成公里÷1000。', '7000÷1000=7。', '答案 7 公里。', '答案是 7。'],
           pitfall: 'unit'
         }),
         scaffold({
@@ -425,9 +426,9 @@ module.exports = function (h) {
           pitfall: 'unit'
         }),
         scaffold({
-          id: 's8', prompt: '905 公分 = 幾公尺幾公分？', expression: '公分→複合',
-          answer: '9公尺5公分', answers: ['9公尺5公分', '9公尺5', '9米5公分'],
-          hints: ['905÷100＝9 餘 5。', '9 公尺 5 公分。', '答案是 9 公尺 5 公分。', '答案是 9 公尺 5 公分。'],
+          id: 's8', prompt: '2 公尺 40 公分 = 幾公分？', expression: '複合→公分',
+          answer: '240', answers: ['240', '240公分'],
+          hints: ['2×100=200。', '200+40=240。', '答案 240。', '答案是 240。'],
           pitfall: 'unit'
         }),
         word({

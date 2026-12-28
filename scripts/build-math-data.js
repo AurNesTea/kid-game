@@ -776,7 +776,7 @@ ROUTES['4-2'] = require('./math-banks/route-4-2')(BANK_HELPERS);
 
 // ---- 5-1 ----
 ROUTES['5-1'] = {
-  meta: { label: '五年級上學期', track: '課綱進度', focus: '因數倍數、分數乘除、小數乘除、體積、體積與容積換算、時間乘除', units: 7 },
+  meta: { label: '五年級上學期', track: '課綱進度', focus: '因數倍數、公因數公倍數約分、分數乘除、小數乘除、體積、體積與容積換算、時間乘除', units: 8 },
   lessons: [
     L('m51-calc1', '因數與倍數', '能不能整除', 'calc', ['scaffold', 'word'], [
       scaffold({
@@ -867,17 +867,18 @@ ROUTES['5-1'] = {
     ]),
     require('./math-banks/lesson-volume-capacity')(BANK_HELPERS),
     require('./math-banks/lesson-time-muldiv')(BANK_HELPERS),
-    L('m51-review1', '小小複習', '因數・分數乘・體積・容積・時間', 'review', ['recap'], [
+    require('./math-banks/lesson-gcd-lcm-simplify')(BANK_HELPERS),
+    L('m51-review1', '小小複習', '因數・公因公倍・分數乘・體積・時間', 'review', ['recap'], [
       recap({
         id: 'r1', title: '五年級上・小小複習',
         questions: [
           { q: '18 是 6 的倍數嗎？(是/否)', a: '是', answers: ['是', '對', 'yes'], tip: '18÷6=3' },
           { q: '1/2 × 2/5 = ?', a: '1/5', answers: ['1/5', '⅕'], tip: '相乘約分' },
           { q: '長2寬2高2 正方體體積？', a: '8', answers: ['8'], tip: '2³' },
-          { q: '1 立方公分 = 幾毫升？', a: '1', answers: ['1', '1毫升'], tip: '對應' },
-          { q: '1 立方公尺 = 幾公升？', a: '1000', answers: ['1000', '1,000', '1000公升'], tip: '1 度水' },
+          { q: '12 和 18 的最大公因數？', a: '6', answers: ['6'], tip: 'GCD' },
+          { q: '4 和 6 的最小公倍數？', a: '12', answers: ['12'], tip: 'LCM' },
+          { q: '8/12 約成最簡？（寫 a/b）', a: '2/3', answers: ['2/3', '⅔', '2／3'], tip: '÷4' },
           { q: '1時25分 × 3 = ?', a: '4小時15分', answers: ['4小時15分', '4時15分'], tip: '先乘再化聚' },
-          { q: '4時30分 ÷ 3 = ?', a: '1小時30分', answers: ['1小時30分', '1時30分'], tip: '化分再除' },
           { q: '2日12時 ÷ 5 = 幾小時？', a: '12', answers: ['12', '12小時', '12時'], tip: '化時再除' }
         ]
       })
@@ -887,7 +888,7 @@ ROUTES['5-1'] = {
 
 // ---- 5-2 ----
 ROUTES['5-2'] = {
-  meta: { label: '五年級下學期', track: '課綱進度', focus: '比與比值、百分率、速率、圓面積、大面積單位換算、公噸公斤', units: 7 },
+  meta: { label: '五年級下學期', track: '課綱進度', focus: '比與比值、百分率、分數÷整數與小數商、速率、圓面積、大面積單位換算、公噸公斤', units: 8 },
   lessons: [
     L('m52-apply1', '比與比值', '兩個量的關係', 'apply', ['scaffold', 'word'], [
       scaffold({
@@ -1085,16 +1086,19 @@ ROUTES['5-2'] = {
       })
     ]),
     require('./math-banks/lesson-weight-tonne-kg')(BANK_HELPERS),
-    L('m52-review1', '小小複習', '比・百分率・速率・公噸', 'review', ['recap'], [
+    require('./math-banks/lesson-frac-div-decimal-quot')(BANK_HELPERS),
+    L('m52-review1', '小小複習', '比・百分率・分數除・公噸', 'review', ['recap'], [
       recap({
         id: 'r1', title: '五年級下・小小複習',
         questions: [
           { q: '8:12 化簡？', a: '2:3', answers: ['2:3', '2：3'], tip: '÷4' },
           { q: '0.5 = ?%', a: '50', answers: ['50', '50%'], tip: '×100' },
           { q: '距離60、時間3，速率？', a: '20', answers: ['20'], tip: '÷' },
-          { q: '1 公頃 = 幾平方公尺？', a: '10000', answers: ['10000', '10,000', '10000平方公尺'], tip: '100×100' },
+          { q: '2/3 ÷ 4 = ?（寫 a/b）', a: '1/6', answers: ['1/6', '⅙', '1／6'], tip: '×1/4' },
+          { q: '3 ÷ 4 = ?（小數）', a: '0.75', answers: ['0.75', '.75'], tip: '小數商' },
+          { q: '7 ÷ 5 = ?（小數）', a: '1.4', answers: ['1.4'], tip: '小數商' },
           { q: '1 公噸 = 幾公斤？', a: '1000', answers: ['1000', '1,000', '1000公斤'], tip: '×1000' },
-          { q: '2.5 公噸 = 幾公斤？', a: '2500', answers: ['2500', '2,500', '2500公斤'], tip: '×1000' }
+          { q: '5 ÷ 8 = ?（小數）', a: '0.625', answers: ['0.625'], tip: '小數商' }
         ]
       })
     ], { review: true })
@@ -1103,8 +1107,9 @@ ROUTES['5-2'] = {
 
 // ---- 6-1 ----
 ROUTES['6-1'] = {
-  meta: { label: '六年級上學期', track: '課綱進度', focus: '比例、百分率應用、體積表面積、統計', units: 5 },
+  meta: { label: '六年級上學期', track: '課綱進度', focus: '質數與質因數分解、比例、百分率應用、體積表面積、統計', units: 6 },
   lessons: [
+    require('./math-banks/lesson-primes-factorization')(BANK_HELPERS),
     L('m61-apply1', '比例', '對應相同倍率', 'apply', ['scaffold', 'word', 'error'], [
       scaffold({
         id: 's1', prompt: '2:3 = 4:?', expression: '比例', answer: '6', answers: ['6'],
@@ -1187,13 +1192,18 @@ ROUTES['6-1'] = {
         explain: '45÷3=15。'
       })
     ]),
-    L('m61-review1', '小小複習', '比例・折扣・表面積', 'review', ['recap'], [
+    L('m61-review1', '小小複習', '質數・比例・折扣・表面積', 'review', ['recap'], [
       recap({
         id: 'r1', title: '六年級上・小小複習',
         questions: [
           { q: '1:4 = 5:?', a: '20', answers: ['20'], tip: '×5' },
           { q: '200 打 9 折？', a: '180', answers: ['180'], tip: '×0.9' },
-          { q: '正方體邊長3 表面積？', a: '54', answers: ['54'], tip: '6×9' }
+          { q: '正方體邊長3 表面積？', a: '54', answers: ['54'], tip: '6×9' },
+          { q: '最小的質數是？', a: '2', answers: ['2'], tip: '質數' },
+          { q: '1 是質數嗎？(是/否)', a: '否', answers: ['否', '不是', 'no'], tip: '陷阱' },
+          { q: '12 質因數分解？（寫 2×2×3）', a: '2×2×3', answers: ['2×2×3', '2*2*3', '2²×3', '2^2×3'], tip: '短除' },
+          { q: '8 和 15 互質嗎？(是/否)', a: '是', answers: ['是', '對', 'yes'], tip: 'GCD=1' },
+          { q: '12 和 18 的最大公因數？', a: '6', answers: ['6'], tip: '短除法' }
         ]
       })
     ], { review: true })
@@ -1202,8 +1212,9 @@ ROUTES['6-1'] = {
 
 // ---- 6-2 ----
 ROUTES['6-2'] = {
-  meta: { label: '六年級下學期', track: '衔接國中', focus: '綜合應用、速率行程、簡單方程思維、總複習', units: 5 },
+  meta: { label: '六年級下學期', track: '銜接國中', focus: '分數除法與小數除法、綜合應用、速率行程、簡單方程思維、總複習', units: 6 },
   lessons: [
+    require('./math-banks/lesson-frac-decimal-division')(BANK_HELPERS),
     L('m62-apply1', '綜合應用題', '先讀懂再列式', 'apply', ['word', 'error'], [
       word({
         id: 'w1',
@@ -1315,7 +1326,12 @@ ROUTES['6-2'] = {
         questions: [
           { q: '□ × 5 = 60，□？', a: '12', answers: ['12'], tip: '÷5' },
           { q: '打 7 折＝原價的 ?%', a: '70', answers: ['70', '70%'], tip: '折扣' },
-          { q: '速度20、時間3，距離？', a: '60', answers: ['60'], tip: '×' }
+          { q: '速度20、時間3，距離？', a: '60', answers: ['60'], tip: '×' },
+          { q: '3/4 ÷ 1/2 = ?（寫 a/b）', a: '3/2', answers: ['3/2', '1.5', '3／2'], tip: '×倒數' },
+          { q: '3.6 ÷ 0.4 = ?', a: '9', answers: ['9'], tip: '小數點移位' },
+          { q: '2.5 ÷ 0.6（寫 商餘餘數）', a: '4餘0.1', answers: ['4餘0.1', '4 餘 0.1'], tip: '餘數小數點' },
+          { q: '0.8 ÷ 0.2 = ?', a: '4', answers: ['4'], tip: '移位' },
+          { q: '5/6 ÷ 5/6 = ?', a: '1', answers: ['1'], tip: '同數相除' }
         ]
       })
     ], { review: true })

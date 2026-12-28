@@ -72,6 +72,7 @@ var TARGETS = {
       'm51-shape1': { scaffold: 1, word: 1 },
       'm51-measure1': { scaffold: 8, word: 6, error: 4 },
       'm51-measure2': { scaffold: 8, word: 6, error: 4 },
+      'm51-calc3': { scaffold: 8, word: 6, error: 4 },
       'm51-review1': { recap: 1, recapQ: 8 }
     }
   },
@@ -79,7 +80,20 @@ var TARGETS = {
     lessons: {
       'm52-shape2': { scaffold: 5, word: 3, error: 3 },
       'm52-measure2': { scaffold: 8, word: 6, error: 4 },
-      'm52-review1': { recap: 1, recapQ: 6 }
+      'm52-frac2': { scaffold: 8, word: 6, error: 4 },
+      'm52-review1': { recap: 1, recapQ: 8 }
+    }
+  },
+  '6-1': {
+    lessons: {
+      'm61-calc1': { scaffold: 8, word: 6, error: 4 },
+      'm61-review1': { recap: 1, recapQ: 8 }
+    }
+  },
+  '6-2': {
+    lessons: {
+      'm62-frac1': { scaffold: 8, word: 6, error: 4 },
+      'm62-review1': { recap: 1, recapQ: 8 }
     }
   }
 };

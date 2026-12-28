@@ -51,7 +51,7 @@ module.exports = function (H) {
       figureHtml: F.priceTable(), pitfall: 'misread'
     }),
     scaffold({
-      id: 's8', prompt: '班表：星期二第二節是什麼課？', expression: '讀二維表',
+      id: 's8', prompt: '課表：星期二第二節是什麼課？', expression: '讀二維表',
       answer: '體育', answers: ['體育'],
       hints: ['先找「二」那一列。', '再看第二節。', '是體育。', '答案是體育。'],
       figureHtml: F.classTable(), pitfall: 'misread'
@@ -91,7 +91,7 @@ module.exports = function (H) {
     }),
     word({
       id: 'w4',
-      story: '班表：星期一第一節是什麼課？',
+      story: '課表：星期一第一節是什麼課？',
       askWhat: '求什麼？',
       whatOptions: choiceWhat('星期一第一節科目', ['星期二第一節', '有幾節課']),
       askOp: '怎麼查？',

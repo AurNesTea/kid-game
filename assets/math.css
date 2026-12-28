@@ -32,22 +32,24 @@
 }
 .math-figure {
   display: flex; justify-content: center; margin: .45rem 0 .85rem;
-  max-width: 100%;
+  max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
 .math-figure svg {
   width: min(100%, 320px); height: auto; max-width: 100%;
   background: #fffdf8; border: 2px solid var(--sand); border-radius: 14px;
 }
 .math-figure table {
-  width: min(100%, 320px); border-collapse: collapse; font-size: .92rem;
-  background: #fffdf8; border: 2px solid var(--sand); border-radius: 12px; overflow: hidden;
+  width: max-content; max-width: none; min-width: min(100%, 320px);
+  border-collapse: collapse; font-size: .92rem;
+  background: #fffdf8; border: 2px solid var(--sand); border-radius: 12px;
 }
 .math-figure th, .math-figure td {
   border: 1px solid var(--sand); padding: .35rem .55rem; text-align: center;
 }
 .math-figure th { background: #fff1df; font-weight: 700; }
 @media (max-width: 480px) {
-  .math-figure svg, .math-figure table { width: 100%; }
+  .math-figure svg { width: 100%; }
+  .math-figure table { width: 100%; min-width: 240px; }
 }
 .math-expression {
   text-align: center; font-size: 1.55rem; font-weight: 700;

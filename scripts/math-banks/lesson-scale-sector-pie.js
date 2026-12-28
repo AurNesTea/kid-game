@@ -26,16 +26,16 @@ module.exports = function (H) {
       figureSvg: F.scaleFigs(), pitfall: 'place'
     }),
     scaffold({
-      id: 's4', prompt: '半徑 10 的圓，圓心角 90° 的扇形弧長？（π=3.14）', expression: '扇形弧長',
+      id: 's4', prompt: '半徑 10 的圓，圓心角 90° 的扇形弧長？（圓周率用 3.14）', expression: '扇形弧長',
       answer: '15.7', answers: ['15.7'],
-      hints: ['弧長＝2πr×(圓心角/360)。', '2×3.14×10×(90/360)=62.8×0.25。', '＝15.7。', '答案是 15.7。'],
-      figureSvg: F.sector(), pitfall: 'place'
+      hints: ['弧長＝2×3.14×r×(圓心角/360)。', '2×3.14×10×(90/360)=62.8×0.25。', '＝15.7。', '答案是 15.7。'],
+      figureSvg: F.sector(90), pitfall: 'place'
     }),
     scaffold({
-      id: 's5', prompt: '半徑 10、圓心角 90° 的扇形面積？（π=3.14）', expression: '扇形面積',
+      id: 's5', prompt: '半徑 10、圓心角 90° 的扇形面積？（圓周率用 3.14）', expression: '扇形面積',
       answer: '78.5', answers: ['78.5'],
-      hints: ['面積＝πr²×(圓心角/360)。', '3.14×100×0.25。', '＝78.5。', '答案是 78.5。'],
-      figureSvg: F.sector(), pitfall: 'place'
+      hints: ['面積＝3.14×r²×(圓心角/360)。', '3.14×100×0.25。', '＝78.5。', '答案是 78.5。'],
+      figureSvg: F.sector(90), pitfall: 'place'
     }),
     scaffold({
       id: 's6', prompt: '圓形圖：佔 25% 的那一塊，在 40 人中是幾人？', expression: '圓形圖換算',
@@ -58,7 +58,7 @@ module.exports = function (H) {
     }),
     word({
       id: 'w1',
-      story: '地圖上學校到公園 3 公分，比例尺放大關係使實際對應邊是圖上的 20000 倍。實際大約幾公分？',
+      story: '地圖上學校到公園 3 公分，實際長度是圖上的 20000 倍。實際大約幾公分？',
       askWhat: '求什麼？',
       whatOptions: choiceWhat('實際距離幾公分', ['圖上幾公分', '比例尺寫法']),
       askOp: '怎麼算？',
@@ -69,14 +69,14 @@ module.exports = function (H) {
     }),
     word({
       id: 'w2',
-      story: '半徑 7、圓心角 180° 的半圓弧長？（π用 22/7）',
+      story: '半徑 7、圓心角 180° 的半圓弧長？（圓周率用 3.14）',
       askWhat: '求什麼？',
       whatOptions: choiceWhat('半圓弧長', ['直徑', '面積']),
       askOp: '怎麼算？',
-      opOptions: choiceWhat('2πr×1/2 = πr', ['πr²', '2πr']),
-      answer: '22', answers: ['22'],
-      hints: ['半圓弧＝πr。', '(22/7)×7=22。', '答案是 22。', '答案是 22。'],
-      figureSvg: F.sector(), explain: '弧長 22。', pitfall: 'place'
+      opOptions: choiceWhat('半圓周＝3.14×半徑', ['3.14×半徑×半徑', '2×3.14×半徑']),
+      answer: '21.98', answers: ['21.98', '22'],
+      hints: ['半圓弧長＝3.14×半徑。', '3.14×7=21.98。', '答案是 21.98。', '答案是 21.98。'],
+      figureSvg: F.sector(180), explain: '弧長 21.98。', pitfall: 'place'
     }),
     word({
       id: 'w3',
@@ -120,7 +120,7 @@ module.exports = function (H) {
       opOptions: choiceWhat('36/360 約成 1/10', ['36/180', '10/36']),
       answer: '1/10', answers: ['1/10', '⅒', '1／10'],
       hints: ['36÷36 / 360÷36。', '得 1/10。', '答案是 1/10。', '答案是 1/10。'],
-      figureSvg: F.sector(), explain: '佔 1/10。', pitfall: 'place'
+      figureSvg: F.sector(36), explain: '佔 1/10。', pitfall: 'place'
     })
   ].concat([
     errorP({
@@ -145,11 +145,11 @@ module.exports = function (H) {
       wrongIndex: 1, why: '對應角不變。'
     }),
     errorP({
-      id: 'e3', title: '扇形弧長錯哪？', expression: 'r=10，90°，π=3.14',
+      id: 'e3', title: '扇形弧長錯哪？', expression: 'r=10，90°，圓周率 3.14',
       correctAnswer: '15.7',
-      figureSvg: F.sector(),
+      figureSvg: F.sector(90),
       lines: [
-        { text: '弧長＝2πr×(90/360)', ok: true },
+        { text: '弧長＝2×3.14×r×(90/360)', ok: true },
         { text: '＝62.8×1/4=15.7', ok: true },
         { text: '有人做成整圓周 62.8', ok: false, why: '扇形只要圓心角那一段，不是整圈。' }
       ],

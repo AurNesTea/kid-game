@@ -13,15 +13,15 @@ module.exports = function (H) {
   return L('m52-frac2', '分數÷整數與商為小數', '分子可整除・改乘倒數・整數÷整數', 'frac', ['scaffold', 'word', 'error'], [
     scaffold({
       id: 's1', prompt: '6/8 ÷ 2 = ?（寫成最簡 a/b）', expression: '分數÷整數',
-      answer: '3/8', answers: ['3/8', '⅜', '3／8', '0.375'],
+      answer: '3/8', answers: ['3/8', '⅜', '3／8'],
       hints: ['分子可以÷2：6÷2=3。', '分母不變仍是 8。', '得 3/8。', '答案是 3/8。'],
       pitfall: 'place',
       companionAsk: '答案請寫成分數，例如 3/8。'
     }),
     scaffold({
       id: 's2', prompt: '2/3 ÷ 4 = ?（寫成最簡 a/b）', expression: '改乘倒數',
-      answer: '1/6', answers: ['1/6', '⅙', '1／6', '2/12'],
-      hints: ['分子 2 不能被 4 整除。', '改成 2/3 × 1/4。', '得 2/12=1/6。', '答案是 1/6。'],
+      answer: '1/6', answers: ['1/6', '⅙', '1／6'],
+      hints: ['分子 2 不能被 4 整除。', '改成 2/3 × 1/4。', '得 2/12，約成 1/6。', '答案是 1/6。'],
       pitfall: 'place'
     }),
     scaffold({
@@ -44,7 +44,7 @@ module.exports = function (H) {
     }),
     scaffold({
       id: 's6', prompt: '3/4 ÷ 3 = ?（寫成最簡 a/b）', expression: '分數÷整數',
-      answer: '1/4', answers: ['1/4', '¼', '1／4', '0.25'],
+      answer: '1/4', answers: ['1/4', '¼', '1／4'],
       hints: ['分子 3÷3=1。', '得 1/4。', '也可 3/4 × 1/3。', '答案是 1/4。'],
       pitfall: 'place'
     }),
@@ -56,7 +56,7 @@ module.exports = function (H) {
     }),
     scaffold({
       id: 's8', prompt: '9 ÷ 6 = ?（寫成小數）', expression: '整數÷整數→小數',
-      answer: '1.5', answers: ['1.5', '1.50', '3/2', '1.5'],
+      answer: '1.5', answers: ['1.5', '1.50'],
       hints: ['9÷6=1……餘 3。', '3÷6=0.5。', '商 1.5。', '答案是 1.5。'],
       pitfall: 'place'
     }),
@@ -67,7 +67,7 @@ module.exports = function (H) {
       whatOptions: choiceWhat('每人分到幾個', ['一共幾個', '有幾人']),
       askOp: '算式？',
       opOptions: choiceWhat('3/4 ÷ 3', ['3/4 × 3', '3 ÷ 3/4']),
-      answer: '1/4', answers: ['1/4', '¼', '1／4', '0.25'],
+      answer: '1/4', answers: ['1/4', '¼', '1／4'],
       hints: ['平分 → 除法。', '3/4 ÷ 3 = 1/4。', '答案是 1/4。', '答案是 1/4。'],
       explain: '3/4 ÷ 3 = 1/4。',
       pitfall: 'place'
@@ -79,7 +79,7 @@ module.exports = function (H) {
       whatOptions: choiceWhat('每段幾公尺', ['絲帶總長', '剪成幾段']),
       askOp: '算式？',
       opOptions: choiceWhat('2/3 ÷ 4', ['2/3 × 4', '4 ÷ 2/3']),
-      answer: '1/6', answers: ['1/6', '⅙', '1／6', '2/12'],
+      answer: '1/6', answers: ['1/6', '⅙', '1／6'],
       hints: ['2/3 × 1/4 = 2/12 = 1/6。', '每段 1/6 公尺。', '答案是 1/6。', '答案是 1/6。'],
       explain: '2/3 ÷ 4 = 1/6。',
       pitfall: 'place'
@@ -91,7 +91,7 @@ module.exports = function (H) {
       whatOptions: choiceWhat('每杯幾公升', ['一共幾杯', '總共幾公升']),
       askOp: '算式？',
       opOptions: choiceWhat('3 ÷ 4', ['4 ÷ 3', '3 × 4']),
-      answer: '0.75', answers: ['0.75', '.75', '3/4'],
+      answer: '0.75', answers: ['0.75', '.75'],
       hints: ['平均分配 → 3÷4。', '商 0.75。', '答案是 0.75。', '答案是 0.75。'],
       explain: '3 ÷ 4 = 0.75。',
       pitfall: 'place'
@@ -103,7 +103,7 @@ module.exports = function (H) {
       whatOptions: choiceWhat('每段幾公尺', ['鋸成幾段', '總長']),
       askOp: '算式？',
       opOptions: choiceWhat('7 ÷ 5', ['5 ÷ 7', '7 − 5']),
-      answer: '1.4', answers: ['1.4', '1.40', '7/5'],
+      answer: '1.4', answers: ['1.4', '1.40'],
       hints: ['7÷5=1.4。', '答案是 1.4。', '答案是 1.4。', '答案是 1.4。'],
       explain: '7 ÷ 5 = 1.4。',
       pitfall: 'place'
@@ -115,14 +115,14 @@ module.exports = function (H) {
       whatOptions: choiceWhat('每袋幾公斤', ['一共幾袋', '總重']),
       askOp: '算式？',
       opOptions: choiceWhat('5 ÷ 8', ['8 ÷ 5', '5 × 8']),
-      answer: '0.625', answers: ['0.625', '.625', '5/8'],
+      answer: '0.625', answers: ['0.625', '.625'],
       hints: ['5÷8=0.625。', '答案是 0.625。', '答案是 0.625。', '答案是 0.625。'],
       explain: '5 ÷ 8 = 0.625。',
       pitfall: 'place'
     }),
     word({
       id: 'w6',
-      story: '蛋糕 5/6，平均分給 2 人。每人分到多少？（寫成 a/b）',
+      story: '一塊蛋糕剩 5/6，平均分給 2 人。每人分到多少？（寫成 a/b）',
       askWhat: '求什麼？',
       whatOptions: choiceWhat('每人分到多少', ['蛋糕多大', '有幾人']),
       askOp: '算式？',

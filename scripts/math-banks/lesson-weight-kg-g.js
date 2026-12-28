@@ -45,9 +45,9 @@ module.exports = function (H) {
       companionAsk: '1050 的「050」裡，中間那個 0 很重要！'
     }),
     scaffold({
-      id: 's6', prompt: '750 公克 = 幾公斤？（寫成小數）', expression: '公克→小數公斤',
-      answer: '0.75', answers: ['0.75', '0.75公斤'],
-      hints: ['÷1000。', '750÷1000=0.75。', '答案 0.75 公斤。', '答案是 0.75。'],
+      id: 's6', prompt: '750 公克 = 幾公斤幾公克？', expression: '公克→複合',
+      answer: '0公斤750公克', answers: ['0公斤750公克', '0公斤750', '750公克'],
+      hints: ['750＜1000，還不滿 1 公斤。', '是 0 公斤 750 公克。', '也可以只寫 750 公克。', '答案是 0 公斤 750 公克。'],
       pitfall: 'unit'
     }),
     scaffold({
@@ -57,9 +57,9 @@ module.exports = function (H) {
       pitfall: 'unit'
     }),
     scaffold({
-      id: 's8', prompt: '2.5 公斤 = 幾公克？', expression: '小數→公克',
+      id: 's8', prompt: '2 公斤 500 公克 = 幾公克？', expression: '複合→公克',
       answer: '2500', answers: ['2500', '2,500', '2500公克'],
-      hints: ['1 公斤＝1000 公克。', '2.5×1000=2500。', '答案 2500。', '答案是 2500。'],
+      hints: ['2 公斤＝2000 公克。', '再加 500。', '2000+500=2500。', '答案是 2500。'],
       pitfall: 'unit'
     }),
     word({
@@ -76,9 +76,9 @@ module.exports = function (H) {
     }),
     word({
       id: 'w2',
-      story: '蘋果 850 公克，香蕉 1 公斤 20 公克。哪一種比較重？重幾公克？',
+      story: '蘋果 850 公克，香蕉 1 公斤 20 公克。香蕉比蘋果重幾公克？',
       askWhat: '求什麼？',
-      whatOptions: choiceWhat('哪種較重，重幾公克', ['兩種一共', '香蕉幾公斤']),
+      whatOptions: choiceWhat('香蕉比蘋果重幾公克', ['兩種一共', '香蕉幾公斤']),
       askOp: '怎麼比？',
       opOptions: choiceWhat('先換成公克再相減：1020−850', ['1−850', '20−850']),
       answer: '170', answers: ['170', '170公克', '香蕉重170', '香蕉重170公克'],
@@ -145,12 +145,12 @@ module.exports = function (H) {
       why: '1 公斤＝1000 公克。'
     }),
     errorP({
-      id: 'e2', title: '複合補零錯哪？', expression: '1050 公克 = ? 公斤 ? 公克',
+      id: 'e2', title: '複合換算錯哪？', expression: '1050 公克 = ? 公斤 ? 公克',
       correctAnswer: '1公斤50公克',
       lines: [
         { text: '1050÷1000＝1 餘 50', ok: true },
         { text: '所以是 1 公斤 50 公克', ok: true },
-        { text: '有人寫成 1 公斤 500 公克', ok: false, why: '餘數是 50，不是 500；中間的 0 不能多加。' }
+        { text: '有人漏看中間的 0，做成 150 公克', ok: false, why: '1050＝1 公斤 50 公克；中間的 0 要保留。' }
       ],
       wrongIndex: 2,
       why: '1050 公克＝1 公斤 50 公克。'

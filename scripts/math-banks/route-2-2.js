@@ -481,9 +481,9 @@ module.exports = function (h) {
           pitfall: 'unit'
         }),
         scaffold({
-          id: 's6', prompt: '350 公分 = 幾公尺幾公分？', expression: '公分→複合',
-          answer: '3公尺50公分', answers: ['3公尺50公分', '3公尺50', '3米50公分'],
-          hints: ['350÷100＝3 餘 50。', '3 公尺又 50 公分。', '寫成 3 公尺 50 公分。', '答案是 3 公尺 50 公分。'],
+          id: 's6', prompt: '3 公尺 50 公分 = 幾公分？', expression: '複合→公分',
+          answer: '350', answers: ['350', '350公分'],
+          hints: ['3 公尺＝300 公分。', '再加 50。', '300+50=350。', '答案是 350。'],
           pitfall: 'unit'
         }),
         scaffold({
@@ -512,14 +512,14 @@ module.exports = function (h) {
         }),
         word({
           id: 'w2',
-          story: '小華身高 130 公分。寫成幾公尺幾公分？',
+          story: '小華身高 1 公尺 30 公分。換成公分是多少？',
           askWhat: '求什麼？',
-          whatOptions: choiceWhat('130 公分是幾公尺幾公分', ['小華多重', '差幾公分']),
+          whatOptions: choiceWhat('1 公尺 30 公分等於幾公分', ['小華多重', '差幾公分']),
           askOp: '怎麼換？',
-          opOptions: choiceWhat('130÷100＝1餘30', ['130÷10', '130−100']),
-          answer: '1公尺30公分', answers: ['1公尺30公分', '1公尺30', '1米30公分'],
-          hints: ['100 公分＝1 公尺。', '還剩 30 公分。', '是 1 公尺 30 公分。', '答案是 1 公尺 30 公分。'],
-          explain: '130 公分＝1 公尺 30 公分。',
+          opOptions: choiceWhat('1×100+30', ['130÷10', '130−100']),
+          answer: '130', answers: ['130', '130公分'],
+          hints: ['1 公尺＝100 公分。', '100+30=130。', '答案是 130。', '答案是 130。'],
+          explain: '1 公尺 30 公分＝130 公分。',
           pitfall: 'unit'
         }),
         word({
@@ -536,9 +536,9 @@ module.exports = function (h) {
         }),
         word({
           id: 'w4',
-          story: '操場跑道一圈約 400 公分的標記繩（練習用）。合幾公尺？',
+          story: '一條練習用繩子長 400 公分。合幾公尺？',
           askWhat: '求什麼？',
-          whatOptions: choiceWhat('400 公分等於幾公尺', ['跑道幾圈', '差幾公分']),
+          whatOptions: choiceWhat('400 公分等於幾公尺', ['繩子幾條', '差幾公分']),
           askOp: '怎麼換？',
           opOptions: choiceWhat('400 ÷ 100', ['400 ÷ 10', '400 − 100']),
           answer: '4', answers: ['4', '4公尺'],
@@ -587,7 +587,7 @@ module.exports = function (h) {
           lines: [
             { text: '1 公尺先換成 100 公分', ok: true },
             { text: '再加後面的 20 公分 → 120', ok: true },
-            { text: '有人直接把數字黏成 120 卻說成「1×20=20」', ok: false, why: '不能只乘後面的 20；要 100+20=120。' }
+            { text: '有人做成 1+20=21 公分', ok: false, why: '公尺要先×100 再加公分；是 100+20=120，不是 1+20。' }
           ],
           wrongIndex: 2,
           why: '1 公尺 20 公分＝120 公分。'
@@ -604,15 +604,15 @@ module.exports = function (h) {
           why: '500 公分＝5 公尺。'
         }),
         errorP({
-          id: 'e4', title: '餘數處理錯哪？', expression: '250 公分 = ? 公尺 ? 公分',
-          correctAnswer: '2公尺50公分',
+          id: 'e4', title: '複合換算錯哪？', expression: '2 公尺 50 公分 = ? 公分',
+          correctAnswer: '250',
           lines: [
-            { text: '250÷100＝2 餘 50', ok: true },
-            { text: '所以是 2 公尺 50 公分', ok: true },
-            { text: '有人寫成 2 公尺 5 公分（餘數少寫一個 0）', ok: false, why: '餘數是 50 公分，不是 5 公分。' }
+            { text: '2 公尺＝200 公分', ok: true },
+            { text: '再加 50 → 250', ok: true },
+            { text: '有人做成 2+50=52 公分', ok: false, why: '公尺要先×100；是 200+50=250，不是 2+50。' }
           ],
           wrongIndex: 2,
-          why: '250 公分＝2 公尺 50 公分。'
+          why: '2 公尺 50 公分＝250 公分。'
         })
       ]),
 

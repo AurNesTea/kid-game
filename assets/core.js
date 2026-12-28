@@ -327,13 +327,21 @@
   });
 
   function normalizeAnswer(s) {
-    // Strip spaces and thousand separators so 10000 / 10,000 / 10，000 match.
-    return String(s == null ? '' : s)
+    // Strip spaces; treat Chinese commas as ASCII; strip only thousand-separators
+    // (groups of 3 digits). Keep list / two-part commas so "4,0" ≠ "40" and
+    // "1,2,3,4,6,12" ≠ "1234612".
+    var out = String(s == null ? '' : s)
       .trim()
       .replace(/\s+/g, '')
-      .replace(/[,，]/g, '')
+      .replace(/，/g, ',')
       .replace(/／/g, '/')
       .replace(/：/g, ':');
+    var prev;
+    do {
+      prev = out;
+      out = out.replace(/(\d),(\d{3})(?!\d)/g, '$1$2');
+    } while (out !== prev);
+    return out;
   }
   function answersMatch(input, answers) {
     var a = normalizeAnswer(input).toLowerCase();

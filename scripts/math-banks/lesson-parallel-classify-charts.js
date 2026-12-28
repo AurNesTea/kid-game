@@ -39,8 +39,8 @@ module.exports = function (H) {
     }),
     scaffold({
       id: 's6', prompt: '長條圖：星期一比星期三多幾人？', expression: '長條圖比較',
-      answer: '1.5', answers: ['1.5', '1.5人', '3/2'],
-      hints: ['星期一 6、星期三 4.5。', '6−4.5=1.5。', '答案是 1.5。', '答案是 1.5。'],
+      answer: '1', answers: ['1', '1人'],
+      hints: ['星期一 6、星期三 5。', '6−5=1。', '答案是 1。', '答案是 1。'],
       figureSvg: F.barChart(), pitfall: 'misread'
     }),
     scaffold({
@@ -68,7 +68,7 @@ module.exports = function (H) {
     }),
     word({
       id: 'w2',
-      story: '長條圖顯示一、二、三班級人數。哪一天人數最多？',
+      story: '長條圖顯示星期一、二、三的班級人數。哪一天人數最多？',
       askWhat: '求什麼？',
       whatOptions: choiceWhat('哪一天最多', ['一共幾人', '最少那天']),
       askOp: '怎麼看？',
@@ -112,14 +112,14 @@ module.exports = function (H) {
     }),
     word({
       id: 'w6',
-      story: '長條圖：一、二、三天人數合計多少？（一6、二8、三4.5）',
+      story: '長條圖：星期一、二、三的人數合計多少？',
       askWhat: '求什麼？',
       whatOptions: choiceWhat('三天合計', ['平均', '最多那天']),
       askOp: '怎麼算？',
-      opOptions: choiceWhat('6+8+4.5', ['6×8×4.5', '8−6']),
-      answer: '18.5', answers: ['18.5', '18.5人'],
-      hints: ['6+8=14，14+4.5=18.5。', '答案是 18.5。', '答案是 18.5。', '答案是 18.5。'],
-      figureSvg: F.barChart(), explain: '合計 18.5。', pitfall: 'misread'
+      opOptions: choiceWhat('6+8+5', ['6×8×5', '8−6']),
+      answer: '19', answers: ['19', '19人'],
+      hints: ['圖上標示：一 6、二 8、三 5。', '6+8+5=19。', '答案是 19。', '答案是 19。'],
+      figureSvg: F.barChart(), explain: '合計 19 人。', pitfall: 'misread'
     }),
     errorP({
       id: 'e1', title: '平行垂直搞混？', expression: '兩線不相交',

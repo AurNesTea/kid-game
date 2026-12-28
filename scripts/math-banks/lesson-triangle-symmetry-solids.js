@@ -29,7 +29,7 @@ module.exports = function (H) {
       id: 's4', prompt: '圓的 1/4 是扇形，圓心角是幾度？', expression: '扇形圓心角',
       answer: '90', answers: ['90', '90度', '90°'],
       hints: ['整圓 360°。', '1/4×360=90。', '答案是 90。', '答案是 90。'],
-      figureSvg: F.sector(), pitfall: 'place'
+      figureSvg: F.sector(90), pitfall: 'place'
     }),
     scaffold({
       id: 's5', prompt: '圖中正三角形（等邊）有幾條對稱軸？', expression: '線對稱',
@@ -76,7 +76,7 @@ module.exports = function (H) {
       opOptions: choiceWhat('360÷6', ['180÷6', '90÷6']),
       answer: '60', answers: ['60', '60度', '60°'],
       hints: ['1/6×360=60。', '答案是 60。', '答案是 60。', '答案是 60。'],
-      figureSvg: F.sector(), explain: '圓心角 60°。', pitfall: 'place'
+      figureSvg: F.sector(60), explain: '圓心角 60°。', pitfall: 'place'
     }),
     word({
       id: 'w3',
@@ -93,7 +93,7 @@ module.exports = function (H) {
       id: 'w4',
       story: '四角柱（長方體）有幾個頂點？',
       askWhat: '求什麼？',
-      whatOptions: choiceWhat('頂點個數', ['面數', '棱數']),
+      whatOptions: choiceWhat('頂點個數', ['面數', '邊數']),
       askOp: '怎麼想？',
       opOptions: choiceWhat('上下各 4 個 → 8', ['6 個', '4 個']),
       answer: '8', answers: ['8', '8個'],
@@ -156,7 +156,7 @@ module.exports = function (H) {
     errorP({
       id: 'e4', title: '扇形圓心角錯哪？', expression: '1/4 圓',
       correctAnswer: '90',
-      figureSvg: F.sector(),
+      figureSvg: F.sector(90),
       lines: [
         { text: '整圓 360°，1/4 → 90°', ok: true },
         { text: '有人做成 45° 或 180°', ok: false, why: '四分之一圓的圓心角是 90°。' }

@@ -26,9 +26,9 @@ module.exports = function (H) {
       pitfall: 'unit'
     }),
     scaffold({
-      id: 's3', prompt: '2 日 12 時 ÷ 5 = 幾小時？', expression: '日時計÷',
+      id: 's3', prompt: '2 天 12 小時 ÷ 5 = 幾小時？', expression: '天小時計÷',
       answer: '12', answers: ['12', '12小時', '12時'],
-      hints: ['2 日＝2×24=48 時。', '48+12=60 時。', '60÷5=12 時。', '答案是 12。'],
+      hints: ['2 天＝2×24=48 小時。', '48+12=60 小時。', '60÷5=12 小時。', '答案是 12。'],
       pitfall: 'unit'
     }),
     scaffold({

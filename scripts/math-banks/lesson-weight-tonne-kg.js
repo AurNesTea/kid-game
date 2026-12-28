@@ -26,9 +26,9 @@ module.exports = function (H) {
       pitfall: 'unit'
     }),
     scaffold({
-      id: 's3', prompt: '3080 公斤 = 幾公噸？（寫成小數）', expression: '3080÷1000',
-      answer: '3.08', answers: ['3.08', '3.08公噸'],
-      hints: ['公斤換成公噸÷1000。', '3080÷1000=3.08。', '注意小數點位置。', '答案是 3.08。'],
+      id: 's3', prompt: '3080 公斤 = 幾公噸幾公斤？', expression: '公斤→複合',
+      answer: '3公噸80公斤', answers: ['3公噸80公斤', '3公噸80'],
+      hints: ['3080÷1000＝3 餘 80。', '是 3 公噸 80 公斤。', '注意餘數是 80 不是 800。', '答案是 3 公噸 80 公斤。'],
       pitfall: 'unit'
     }),
     scaffold({

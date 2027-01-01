@@ -1,6 +1,6 @@
 /* 國小學習群島 — Service Worker（scope = 本檔所在目錄，GitHub Pages 為 /kid-game/） */
 /* 每次部署請遞增 CACHE_VERSION，舊快取會在 activate 時刪除 */
-var CACHE_VERSION = 'isles-shell-v10';
+var CACHE_VERSION = 'isles-shell-v11';
 var SHELL_CACHE = CACHE_VERSION + '-shell';
 var RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 
@@ -11,6 +11,7 @@ var SHELL = [
   './assets/site.css',
   './assets/english.css',
   './assets/math.css',
+  './assets/science.css',
   './assets/core.js',
   './assets/companions.js',
   './assets/ui.js',
@@ -19,14 +20,25 @@ var SHELL = [
   './assets/pwa.js',
   './assets/data.js',
   './assets/math-data.js',
+  './assets/science-data.js',
   './assets/english.js',
   './assets/math.js',
+  './assets/science.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-32.png',
   './english/index.html',
-  './math/index.html'
+  './math/index.html',
+  './science/index.html',
+  './science/3-1/index.html',
+  './science/3-2/index.html',
+  './science/4-1/index.html',
+  './science/4-2/index.html',
+  './science/5-1/index.html',
+  './science/5-2/index.html',
+  './science/6-1/index.html',
+  './science/6-2/index.html'
 ];
 
 self.addEventListener('install', function (event) {

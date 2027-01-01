@@ -29,7 +29,8 @@
       var grid = $('#grade-grid');
       if (!grid) return;
       var last = C.lastRoute();
-      grid.innerHTML = [1, 2, 3, 4, 5, 6].map(function (g) {
+      var grades = Array.isArray(cfg.grades) && cfg.grades.length ? cfg.grades : [1, 2, 3, 4, 5, 6];
+      grid.innerHTML = grades.map(function (g) {
         var track = TRACK(g);
         var name = C.playerNameFor(g);
         var isLast = last.indexOf(g + '-') === 0;
@@ -56,6 +57,9 @@
           '<div class="sem-row">' + buttons + '</div>' +
           '</article>';
       }).join('');
+      if (typeof cfg.onHubRender === 'function') {
+        cfg.onHubRender({ C: C, P: P, UI: UI, data: DATA });
+      }
       // 學期卡是真正的 <a href>：不 preventDefault、不蓋開船遮罩（Android 安全）。
     }
 

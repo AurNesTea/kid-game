@@ -17,13 +17,15 @@
   var BY_ID = {};
   LIST.forEach(function (c) { BY_ID[c.id] = c; });
 
-  // 島嶼 → 小夥伴（英文島 + 數學島共用原創角色）
+  // 島嶼 → 小夥伴（英文島 + 數學島 + 自然島共用原創角色）
   var ISLAND = {
     hello: 'chirp', numbers: 'pebble', family: 'ember', food: 'sprout',
     school: 'drop', weather: 'puff', verbs: 'boing', patterns: 'luna', review: 'swirl',
     // 數學群島
     count: 'pebble', calc: 'chirp', apply: 'ember', shape: 'sprout',
-    measure: 'drop', frac: 'luna'
+    measure: 'drop', frac: 'luna',
+    // 自然群島
+    bio: 'sprout', matter: 'drop', energy: 'chirp', machine: 'pebble', earth: 'luna'
   };
 
   function eyes(mood, y, gap, cx) {

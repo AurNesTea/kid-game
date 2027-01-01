@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e76f51" />
+  <meta name="apple-mobile-web-app-title" content="國小學習群島" />
+  <meta name="application-name" content="國小學習群島" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon-32.png" />
+  <meta name="description" content="國小自然群島——108 課綱三～六年級上下學期自然科學小島" />
+  <title>選年級與學期｜國小自然群島</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="stylesheet" href="../assets/english.css" />
+  <link rel="stylesheet" href="../assets/math.css" />
+  <link rel="stylesheet" href="../assets/science.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <div id="sea" aria-hidden="true">
+    <div class="wave w1"></div>
+    <div class="wave w2"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="回大廳">
+      <span class="brand-mark" aria-hidden="true">🏝️</span>
+      <span class="brand-text"><strong>國小學習群島</strong><small>自然・選航線</small></span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn secondary" href="../index.html">回大廳</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <ol class="crumbs" aria-label="目前位置">
+      <li><a href="../index.html">大廳</a></li>
+      <li><span aria-current="page">自然</span></li>
+    </ol>
+    <section class="hero">
+      <p class="eyebrow">自然科學探險出發！</p>
+      <h1>選年級與學期</h1>
+      <p class="lead">108 課綱自然科學從三年級開始（一、二年級為生活課程），低年級小朋友也可以先挑戰三年級！自然星星與英文、數學分開記。</p>
+    </section>
+    <div id="science-grade-notice" class="sci-notice" role="status" aria-live="polite" hidden></div>
+    <div class="grade-grid" id="grade-grid"></div>
+    <p class="hub-note">上下學期對齊 108 課綱自然科學領域並參考常見教科書（康軒／南一／翰林）進度編排，非教育部官方學期表。每題附兒童易懂解說與常見迷思提醒；動手實驗相關內容請務必在大人陪同下安全操作。</p>
+  </main>
+
+  <div id="sail-overlay" class="sail-overlay" hidden aria-hidden="true">
+    <div class="sail-boat" aria-hidden="true">⛵</div>
+    <p class="sail-text">開船囉…</p>
+  </div>
+
+  <footer class="site-foot">
+    <p>給國小孩子的自然科學練習 · 參考十二年國教 108 自然科學領域課綱</p>
+    <p>開發：Kevin Tsai</p>
+    <p>探險小夥伴是本站自己畫的原創角色，不是官方寶可夢。</p>
+    <p data-note></p>
+  </footer>
+
+  <script src="../assets/science-data.js"></script>
+  <script src="../assets/core.js"></script>
+  <script src="../assets/companions.js"></script>
+  <script src="../assets/ui.js"></script>
+  <script src="../assets/subject.js"></script>
+  <script src="../assets/science.js"></script>
+  <script src="../assets/pwa.js"></script>
+</body>
+</html>

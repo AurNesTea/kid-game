@@ -2,10 +2,10 @@
 (function () {
   'use strict';
 
-  // 科目前綴：英文維持 english-isles-*（相容舊存檔）；數學用 math-isles-*，互不覆蓋。
+  // 科目前綴：英文維持 english-isles-*（相容舊存檔）；數學用 math-isles-*；自然用 science-isles-*，互不覆蓋。
   var SUBJECT = 'english';
-  var SUBJECT_PREFIX = { english: 'english-isles', math: 'math-isles' };
-  var KEY_PLAYERS = 'english-isles-players'; // 名字依年級共用（兩科同一孩子）
+  var SUBJECT_PREFIX = { english: 'english-isles', math: 'math-isles', science: 'science-isles' };
+  var KEY_PLAYERS = 'english-isles-players'; // 名字依年級共用（各科同一孩子）
   var KEY_PLAYER = 'english-isles-player';   // 舊版單一名字
   var KEY_GRADE = 'english-isles-grade';     // 舊版英文年級
   var KEY_LAST_SUBJECT = 'isles-last-subject';
@@ -22,9 +22,15 @@
     recap: '小小複習'
   };
 
+  var SCIENCE_MODE_LABELS = {
+    choice: '選擇題',
+    tf: '是非破迷思',
+    fill: '填空題'
+  };
+
   function prefix() { return SUBJECT_PREFIX[SUBJECT] || SUBJECT_PREFIX.english; }
   function setSubject(id) {
-    SUBJECT = (id === 'math') ? 'math' : 'english';
+    SUBJECT = SUBJECT_PREFIX[id] ? id : 'english';
     return SUBJECT;
   }
   function getSubject() { return SUBJECT; }
@@ -50,7 +56,12 @@
 
   function englishData() { return window.ENGLISH_ISLES_DATA || null; }
   function mathData() { return window.MATH_ISLES_DATA || null; }
-  function data() { return SUBJECT === 'math' ? mathData() : englishData(); }
+  function scienceData() { return window.SCIENCE_ISLES_DATA || null; }
+  function data() {
+    if (SUBJECT === 'math') return mathData();
+    if (SUBJECT === 'science') return scienceData();
+    return englishData();
+  }
 
   function loadProgress(grade, sem) {
     try {
@@ -88,6 +99,11 @@
     if (lesson && lesson.type === 'math' && lesson.modes) {
       return lesson.modes.map(function (id) {
         return { id: id, label: MATH_MODE_LABELS[id] || id };
+      });
+    }
+    if (lesson && lesson.type === 'science' && lesson.modes) {
+      return lesson.modes.map(function (id) {
+        return { id: id, label: SCIENCE_MODE_LABELS[id] || id };
       });
     }
     if (lesson && lesson.type === 'grammar') return [{ id: 'grammar', label: '句型練習' }];
@@ -140,7 +156,7 @@
     if (g >= 1 && g <= 6 && playerNameFor(g)) return g;
     return 0;
   }
-  /** 把「誰在玩」對準某年級；兩科的「繼續上次」航線都對齊到同年級（保留各自上／下學期） */
+  /** 把「誰在玩」對準某年級；各科的「繼續上次」航線都對齊到同年級（保留各自上／下學期；自然僅 3–6 年級） */
   function setActiveGrade(grade) {
     var g = Number(grade);
     if (!(g >= 1 && g <= 6)) return 0;
@@ -148,14 +164,15 @@
     store.set(KEY_GRADE, String(g));
     var prevSubject = SUBJECT;
     var prevLastSubject = store.get(KEY_LAST_SUBJECT);
-    ['english', 'math'].forEach(function (sub) {
+    ['english', 'math', 'science'].forEach(function (sub) {
+      if (sub === 'science' && g < 3) return;
       setSubject(sub);
       var parsed = parseRoute(lastRoute());
       var sem = parsed ? parsed.semester : 1;
       setLastRoute(g, sem);
     });
     SUBJECT = prevSubject;
-    if (prevLastSubject === 'math' || prevLastSubject === 'english') {
+    if (SUBJECT_PREFIX[prevLastSubject]) {
       store.set(KEY_LAST_SUBJECT, prevLastSubject);
     }
     return g;
@@ -186,25 +203,27 @@
   }
   function lastSubject() {
     var s = store.get(KEY_LAST_SUBJECT);
-    return s === 'math' ? 'math' : 'english';
+    return SUBJECT_PREFIX[s] ? s : 'english';
   }
   /** 大廳「繼續上次」：依最後科目取對應航線 */
   function continueTarget() {
     var sub = lastSubject();
     var prev = SUBJECT;
-    setSubject(sub);
-    var route = lastRoute();
-    SUBJECT = prev;
-    if (!route) {
-      // 若該科沒航線，試另一科
-      var other = sub === 'math' ? 'english' : 'math';
-      setSubject(other);
-      route = lastRoute();
-      SUBJECT = prev;
-      if (!route) return null;
-      sub = other;
+    var order = [sub, 'english', 'math', 'science'].filter(function (s, idx, arr) {
+      return arr.indexOf(s) === idx;
+    });
+    for (var i = 0; i < order.length; i++) {
+      var candidate = order[i];
+      setSubject(candidate);
+      var route = lastRoute();
+      var parsed = parseRoute(route);
+      if (parsed && (candidate !== 'science' || parsed.grade >= 3)) {
+        SUBJECT = prev;
+        return { subject: candidate, route: route, parsed: parsed };
+      }
     }
-    return { subject: sub, route: route, parsed: parseRoute(route) };
+    SUBJECT = prev;
+    return null;
   }
 
   // 舊版網址（#2-1、#g2s1、#g2…）轉成新路徑上的航線
@@ -363,6 +382,7 @@
     },
 
     MATH_MODE_LABELS: MATH_MODE_LABELS,
+    SCIENCE_MODE_LABELS: SCIENCE_MODE_LABELS,
     GRADE_LABEL: GRADE_LABEL,
     ROUTES: ROUTES,
     store: store,

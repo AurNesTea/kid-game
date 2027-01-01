@@ -1,0 +1,181 @@
+/* 國小自然群島 — 科學選擇、是非破迷思、填空與解說介面 */
+.sci-notice {
+  max-width: 780px;
+  margin: 0 auto 1.15rem;
+  padding: .95rem 1.1rem;
+  background: linear-gradient(180deg, #fffdf6 0%, #f1faf6 100%);
+  border: 3px solid var(--leaf);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem;
+}
+.sci-notice[hidden] { display: none !important; }
+.sci-notice-buddy { flex: 0 0 auto; }
+.sci-notice-body { flex: 1 1 220px; min-width: 0; }
+.sci-notice-body strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #1b6b4a;
+  margin-bottom: .2rem;
+}
+.sci-notice-body p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .92rem;
+  line-height: 1.45;
+}
+.sci-notice-action { flex: 0 0 auto; }
+
+.sci-card { text-align: left; }
+.sci-card .q-sub { text-align: center; }
+
+.sci-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  justify-content: center;
+  margin: 0 0 .5rem;
+}
+.sci-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  font-size: .78rem;
+  font-weight: 700;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+}
+.sci-badge-myth {
+  background: #fff3cd;
+  color: #855804;
+  border: 1.5px solid #f0c36a;
+}
+.sci-badge-safety {
+  background: #e8f6f4;
+  color: #1b6b4a;
+  border: 1.5px solid #9bd8c7;
+}
+
+.sci-prompt {
+  font-size: clamp(1.06rem, 3.6vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.55;
+  margin: .35rem 0 .8rem;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.sci-choices {
+  display: grid;
+  gap: .55rem;
+  grid-template-columns: 1fr;
+}
+.sci-choices .choice {
+  text-align: left;
+  line-height: 1.45;
+  font-size: .98rem;
+  padding: .72rem .9rem;
+}
+
+.sci-tf-choices {
+  display: grid;
+  gap: .7rem;
+  grid-template-columns: 1fr 1fr;
+  margin-top: .35rem;
+}
+.sci-tf-btn {
+  min-height: 60px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.sci-explain {
+  margin-top: .8rem;
+  padding: .8rem .95rem;
+  border-radius: 16px;
+  background: #f1faf6;
+  border: 2px solid #9bd8c7;
+  color: var(--ink);
+  font-size: .94rem;
+  line-height: 1.55;
+  text-align: left;
+}
+.sci-explain strong {
+  display: block;
+  color: #1b6b4a;
+  margin-bottom: .2rem;
+  font-size: .9rem;
+}
+.sci-explain p { margin: 0; }
+.sci-explain .sci-safety-tip {
+  margin-top: .45rem;
+  padding-top: .45rem;
+  border-top: 1.5px dashed #9bd8c7;
+  color: #7c4d00;
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.sci-next-row {
+  display: flex;
+  justify-content: center;
+  margin-top: .85rem;
+}
+.sci-next-row .btn {
+  min-width: 150px;
+}
+
+.sci-card .feedback {
+  text-align: center;
+}
+
+.sci-card .hint-box {
+  margin: .5rem 0 .7rem;
+  padding: .65rem .85rem;
+  border-radius: 14px;
+  background: #fff8e8;
+  border: 2px dashed #f0c36a;
+  color: var(--ink-soft);
+  font-size: .94rem;
+  text-align: left;
+}
+.sci-card .hint-level {
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--coral-deep);
+  margin-bottom: .2rem;
+}
+
+/* Keep header and mode tabs fixed while only the quiz body scrolls */
+.challenge-sheet {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.ch-head,
+.mode-tabs {
+  flex: 0 0 auto;
+  position: static;
+  background: var(--paper);
+}
+.ch-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 480px) {
+  .sci-notice { padding: .85rem .9rem; }
+  .sci-notice-action { width: 100%; }
+  .sci-notice-action .btn { width: 100%; }
+  .sci-tf-btn { min-height: 56px; font-size: 1.08rem; }
+}

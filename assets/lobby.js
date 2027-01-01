@@ -67,7 +67,7 @@
     C.setSubject(target.subject);
     var st = C.starsForRoute(r.grade, r.semester);
     C.setSubject('english');
-    var subLabel = target.subject === 'math' ? '數學' : '英文';
+    var subLabel = target.subject === 'math' ? '數學' : (target.subject === 'science' ? '自然' : '英文');
     cont.hidden = false;
     cont.href = target.subject + '/' + target.route + '/index.html';
     cont.querySelector('.continue-text').textContent =
@@ -87,7 +87,7 @@
   // 右上角永遠可見的探險家控制（大廳）：點卡片即可換人
   if (UI && UI.mountPlayerChrome) {
     UI.mountPlayerChrome({
-      note: '英文／數學上下學期皆為建議進度切分，非教育部官方學期表。',
+      note: '英文／數學／自然上下學期皆為建議進度切分，非教育部官方學期表。',
       onSwitch: function () { refreshContinue(); },
       onSave: function () { refreshContinue(); }
     });

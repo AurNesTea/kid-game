@@ -5,7 +5,7 @@
   /** 由目前路徑推算應用根（GitHub Pages 為 /kid-game/；本機根路徑為 /） */
   function appBase() {
     var p = location.pathname || '/';
-    var markers = ['/english/', '/math/', '/assets/', '/legacy-kid-game/'];
+    var markers = ['/english/', '/math/', '/science/', '/assets/', '/legacy-kid-game/'];
     for (var i = 0; i < markers.length; i++) {
       var j = p.indexOf(markers[i]);
       if (j >= 0) return p.slice(0, j + 1);
